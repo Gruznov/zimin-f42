@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Binary words avoiding the fourth Zimin pattern: the exact threshold f(4,2) = 18615 (paper, verification kit and Lean 4 proof)"
+type: software
+authors:
+  - family-names: Gruznov
+    given-names: Mikhail
+version: "2.5"
+date-released: "2026-12-06"
+repository-code: "https://github.com/Gruznov/zimin-f42"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - Zimin words
+  - unavoidable patterns
+  - combinatorics on words
+  - computer-assisted proof
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  title: "Binary words avoiding the fourth Zimin pattern: the exact threshold f(4,2) = 18615"
+  authors:
+    - family-names: Gruznov
+      given-names: Mikhail
+  year: 2026
+  notes: "Version 2.5"
+  url: "https://github.com/Gruznov/zimin-f42"

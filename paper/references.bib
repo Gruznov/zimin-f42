@@ -1,0 +1,139 @@
+% Bibliography for "Binary words avoiding the fourth Zimin pattern: the exact threshold f(4,2)=18615",
+% Version 2.5 (2026-11-28).  The first nine entries are those of Version 2.4; the Zimin entry now gives
+% the issue as printed (3(11)) and the DOI of the English translation.  Four entries were added for the
+% formal proof: Lean 4, Mathlib and the two programs used for the check by a second kernel.
+% See LITERATURE.md and checks/BIBLIOGRAPHY_v2_5.md for what was compared with which source.
+
+@preamble{ "\providecommand{\noopsort}[1]{}" }
+
+@article{RytterShur2015,
+  author  = {Rytter, Wojciech and Shur, Arseny M.},
+  title   = {Searching for {Z}imin patterns},
+  journal = {Theoretical Computer Science},
+  volume  = {571},
+  pages   = {50--57},
+  year    = {2015},
+  doi     = {10.1016/j.tcs.2015.01.004},
+  note    = {preprint: \emph{On searching Zimin patterns}, arXiv:1409.8235v1; sections and statements are cited by their numbers in the preprint}
+}
+
+@article{CooperRorabaugh2014,
+  author  = {Cooper, Joshua and Rorabaugh, Danny},
+  title   = {Bounds on {Z}imin word avoidance},
+  journal = {Congressus Numerantium},
+  volume  = {222},
+  pages   = {87--95},
+  year    = {2014},
+  note    = {arXiv:1409.3080}
+}
+
+@misc{OEIS_A262500,
+  author       = {{OEIS Foundation Inc.}},
+  title        = {Sequence {A262500}: Number of binary, minimal instances of {Z}imin word {$Z_n$} that begin with 0},
+  howpublished = {The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org/A262500}},
+  year         = {2015},
+  note         = {entry and a-file by Danny Rorabaugh, 2015}
+}
+
+@phdthesis{Rorabaugh2015,
+  author  = {Rorabaugh, Danny},
+  title   = {Toward the Combinatorial Limit Theory of Free Words},
+  school  = {University of South Carolina},
+  year    = {2015},
+  note    = {arXiv:1509.04372}
+}
+
+@article{ConlonFoxSudakov2019,
+  author  = {Conlon, David and Fox, Jacob and Sudakov, Benny},
+  title   = {Tower-type bounds for unavoidable patterns in words},
+  journal = {Transactions of the American Mathematical Society},
+  volume  = {372},
+  number  = {9},
+  pages   = {6213--6229},
+  year    = {2019},
+  doi     = {10.1090/tran/7751},
+  note    = {arXiv:1704.03479}
+}
+
+@inproceedings{CarayolGoller2017,
+  author    = {Carayol, Arnaud and G{\"o}ller, Stefan},
+  title     = {On long words avoiding {Z}imin patterns},
+  booktitle = {34th Symposium on Theoretical Aspects of Computer Science (STACS 2017)},
+  series    = {LIPIcs},
+  volume    = {66},
+  pages     = {19:1--19:13},
+  year      = {2017},
+  doi       = {10.4230/LIPIcs.STACS.2017.19}
+}
+
+@article{CarayolGoller2019,
+  author  = {Carayol, Arnaud and G{\"o}ller, Stefan},
+  title   = {On long words avoiding {Z}imin patterns},
+  journal = {Theory of Computing Systems},
+  volume  = {63},
+  number  = {5},
+  pages   = {926--955},
+  year    = {2019},
+  doi     = {10.1007/s00224-019-09914-2},
+  note    = {arXiv:1902.05540}
+}
+
+@article{Zimin1982,
+  author  = {Zimin, A. I.},
+  title   = {Blocking sets of terms},
+  journal = {Matematicheski\u{\i} Sbornik (N.S.)},
+  volume  = {119(161)},
+  number  = {3(11)},
+  pages   = {363--375},
+  year    = {1982},
+  note    = {in Russian; English translation: Math. USSR-Sb. 47 (1984), no.~2, 353--364, doi:\allowbreak 10.1070/\allowbreak SM1984v047n02ABEH002647}
+}
+
+@article{BeanEhrenfeuchtMcNulty1979,
+  author  = {Bean, Dwight R. and Ehrenfeucht, Andrzej and McNulty, George F.},
+  title   = {Avoidable patterns in strings of symbols},
+  journal = {Pacific Journal of Mathematics},
+  volume  = {85},
+  number  = {2},
+  pages   = {261--294},
+  year    = {1979}
+}
+
+@inproceedings{MouraUllrich2021,
+  author    = {de Moura, Leonardo and Ullrich, Sebastian},
+  title     = {The {L}ean 4 theorem prover and programming language},
+  booktitle = {Automated Deduction -- CADE 28},
+  editor    = {Platzer, Andr{\'e} and Sutcliffe, Geoff},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {12699},
+  pages     = {625--635},
+  publisher = {Springer},
+  year      = {2021},
+  doi       = {10.1007/978-3-030-79876-5_37}
+}
+
+@inproceedings{Mathlib2020,
+  author    = {{\noopsort{mathlib}}{The mathlib Community}},
+  title     = {The {L}ean mathematical library},
+  booktitle = {Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)},
+  pages     = {367--381},
+  publisher = {ACM},
+  year      = {2020},
+  doi       = {10.1145/3372885.3373824}
+}
+
+@misc{nanoda,
+  author       = {Bailey, Chris},
+  title        = {nanoda\_lib: a type checker for the {L}ean 4 programming language and theorem prover},
+  howpublished = {Software, \url{https://github.com/ammkrn/nanoda_lib}},
+  year         = {2026},
+  note         = {revision \texttt{0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929}}
+}
+
+@misc{lean4export,
+  key          = {lean4export},
+  title        = {lean4export: a declaration exporter for {L}ean 4},
+  howpublished = {Software, \url{https://github.com/leanprover/lean4export}},
+  year         = {2026},
+  note         = {revision \texttt{bae5a4a9c1cddec1fd97a82907cb5be9da884b2d}}
+}

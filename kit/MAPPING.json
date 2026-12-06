@@ -1,0 +1,300 @@
+{
+ "kit_version": "v2.5",
+ "development_repository": "Gruznov/math-atlas (private)",
+ "pinned_base": "548ad458b5cb76467f9382978d66009136525442",
+ "note": "origin: path of the source in the development repository; data files are byte-identical to their origin; programs differ from it by the listed substitutions only",
+ "left_out": [
+  "audits/G02-CHAIN-01/2026-10-18/REVIEW.md",
+  "audits/G02-CHAIN-02/2026-10-19/REVIEW.md",
+  "audits/G02-CHAIN-03/2026-10-19/REVIEW.md",
+  "audits/G02-CHAIN-04/2026-10-19/REVIEW.md",
+  "audits/G02-CHAIN-05/2026-10-20/REVIEW.md",
+  "audits/G02-CHAIN-06/2026-10-20/REVIEW.md",
+  "audits/G02-CHAIN-07/2026-10-20/REVIEW.md",
+  "finishing/P-0056/PAPER.md",
+  "research/P-0056/chain-01/MODEL.md",
+  "research/P-0056/chain-02/MODEL.md",
+  "research/P-0056/chain-03/MODEL.md",
+  "research/P-0056/chain-04/MODEL.md",
+  "research/P-0056/chain-05/MODEL.md",
+  "research/P-0056/chain-06/MODEL.md",
+  "research/P-0056/chain-07/MODEL.md"
+ ],
+ "files": [
+  {
+   "path": "NUMBERS_MAP.md",
+   "origin": "finishing/P-0056/exact-f42/NUMBERS_MAP.md",
+   "origin_sha256": "bd1ac4e2233a7b25de317fa191077169c5ac7af9f7bf2dd37ce7e7b4a9f79a9b",
+   "sha256": "bd1ac4e2233a7b25de317fa191077169c5ac7af9f7bf2dd37ce7e7b4a9f79a9b",
+   "substitutions": []
+  },
+  {
+   "path": "data/chain-04/data/block_cert_18616.tsv.gz",
+   "origin": "research/P-0056/chain-04/data/block_cert_18616.tsv.gz",
+   "origin_sha256": "8a2eea493c1ccadc406da1715be97cba29de036b02b17d6d3e298d5bddc48670",
+   "sha256": "8a2eea493c1ccadc406da1715be97cba29de036b02b17d6d3e298d5bddc48670",
+   "substitutions": []
+  },
+  {
+   "path": "data/chain-04/data/zpoint_r0.json.gz",
+   "origin": "research/P-0056/chain-04/data/zpoint_r0.json.gz",
+   "origin_sha256": "ee21d8b5e4ab98f71d6af4bfd8916914db7d3e93842787f16e7ccc7b2f1d539e",
+   "sha256": "ee21d8b5e4ab98f71d6af4bfd8916914db7d3e93842787f16e7ccc7b2f1d539e",
+   "substitutions": []
+  },
+  {
+   "path": "data/chain-04/data/zpoint_satchain1_r2.json.gz",
+   "origin": "research/P-0056/chain-04/data/zpoint_satchain1_r2.json.gz",
+   "origin_sha256": "f923d89693a7a93001dc0e4084191d5776a9bc00ad11626d96720f21e889d17c",
+   "sha256": "f923d89693a7a93001dc0e4084191d5776a9bc00ad11626d96720f21e889d17c",
+   "substitutions": []
+  },
+  {
+   "path": "data/chain-04/data/zpoint_satchain1_r3.json.gz",
+   "origin": "research/P-0056/chain-04/data/zpoint_satchain1_r3.json.gz",
+   "origin_sha256": "238e9ca62495d31edbb2c91e0ca7d0e2fe165e6481d6f2b2c21f7d97f2728844",
+   "sha256": "238e9ca62495d31edbb2c91e0ca7d0e2fe165e6481d6f2b2c21f7d97f2728844",
+   "substitutions": []
+  },
+  {
+   "path": "data/chain-04/inputs/blocks_catalog.tsv.gz",
+   "origin": "research/P-0056/chain-04/inputs/blocks_catalog.tsv.gz",
+   "origin_sha256": "83ac42cb2f87dd79dddd7e82ce95b22b5782b1ca98def97ad5174a089a0b13b3",
+   "sha256": "83ac42cb2f87dd79dddd7e82ce95b22b5782b1ca98def97ad5174a089a0b13b3",
+   "substitutions": []
+  },
+  {
+   "path": "data/chain-04/witnesses/w18591.txt",
+   "origin": "research/P-0056/chain-04/witnesses/w18591.txt",
+   "origin_sha256": "f55463adc762152734a9ba0ea680d2755f2de3136269e2486e7571c9ba307687",
+   "sha256": "f55463adc762152734a9ba0ea680d2755f2de3136269e2486e7571c9ba307687",
+   "substitutions": []
+  },
+  {
+   "path": "data/chain-05/data/path_lns18_loss2.json",
+   "origin": "research/P-0056/chain-05/data/path_lns18_loss2.json",
+   "origin_sha256": "b36b8ce26afc78fc882a11cb999a32ca9bfad5a454119a359a4b1f34c201a20c",
+   "sha256": "b36b8ce26afc78fc882a11cb999a32ca9bfad5a454119a359a4b1f34c201a20c",
+   "substitutions": []
+  },
+  {
+   "path": "data/chain-06/data/path_ban130_loss2.json",
+   "origin": "research/P-0056/chain-06/data/path_ban130_loss2.json",
+   "origin_sha256": "d8ba1b53bce3ec71b9d3199f55b96771799e666a8467f1ca52db7979e2e64b38",
+   "sha256": "d8ba1b53bce3ec71b9d3199f55b96771799e666a8467f1ca52db7979e2e64b38",
+   "substitutions": []
+  },
+  {
+   "path": "data/chain-06/data/path_ban130_loss3.json",
+   "origin": "research/P-0056/chain-06/data/path_ban130_loss3.json",
+   "origin_sha256": "129530b3451acc594ee411054efc79760fbaa6fc6b24fee120451bccc2a938ad",
+   "sha256": "129530b3451acc594ee411054efc79760fbaa6fc6b24fee120451bccc2a938ad",
+   "substitutions": []
+  },
+  {
+   "path": "data/chain-06/data/path_ban3371_loss3.json",
+   "origin": "research/P-0056/chain-06/data/path_ban3371_loss3.json",
+   "origin_sha256": "0f5aef674c93e29da012263c2513cfeddaca9e8acdd818684f00a40c5033a44e",
+   "sha256": "0f5aef674c93e29da012263c2513cfeddaca9e8acdd818684f00a40c5033a44e",
+   "substitutions": []
+  },
+  {
+   "path": "data/chain-06/data/path_ils1_loss2.json",
+   "origin": "research/P-0056/chain-06/data/path_ils1_loss2.json",
+   "origin_sha256": "a11c613c0321f9d59aae18331971213982eafc5d0a5754799cf8b217aad21988",
+   "sha256": "a11c613c0321f9d59aae18331971213982eafc5d0a5754799cf8b217aad21988",
+   "substitutions": []
+  },
+  {
+   "path": "data/chain-07/certs/face_ipm_q1e8.tsv.gz",
+   "origin": "research/P-0056/chain-07/certs/face_ipm_q1e8.tsv.gz",
+   "origin_sha256": "a44c72594635f4ae2b57b627fc64364dbccd559c2f3924f307938c274edee1c2",
+   "sha256": "a44c72594635f4ae2b57b627fc64364dbccd559c2f3924f307938c274edee1c2",
+   "substitutions": []
+  },
+  {
+   "path": "data/chain-07/inputs/block_cert_18616.tsv.gz",
+   "origin": "research/P-0056/chain-07/inputs/block_cert_18616.tsv.gz",
+   "origin_sha256": "8a2eea493c1ccadc406da1715be97cba29de036b02b17d6d3e298d5bddc48670",
+   "sha256": "8a2eea493c1ccadc406da1715be97cba29de036b02b17d6d3e298d5bddc48670",
+   "substitutions": []
+  },
+  {
+   "path": "data/chain-07/proofs/F0/cuts.json.gz",
+   "origin": "research/P-0056/chain-07/proofs/F0/cuts.json.gz",
+   "origin_sha256": "bd0c0127793a6b1c75363420f54f1ec375bc6b2193b840e57e4f7140596c37c0",
+   "sha256": "bd0c0127793a6b1c75363420f54f1ec375bc6b2193b840e57e4f7140596c37c0",
+   "substitutions": []
+  },
+  {
+   "path": "data/chain-07/proofs/F1_frame/cuts.json.gz",
+   "origin": "research/P-0056/chain-07/proofs/F1_frame/cuts.json.gz",
+   "origin_sha256": "abfb5cdb2c3b923f2f2e2f17ed391026ccb1fdab3706c63854e8ffdf51f74db1",
+   "sha256": "abfb5cdb2c3b923f2f2e2f17ed391026ccb1fdab3706c63854e8ffdf51f74db1",
+   "substitutions": []
+  },
+  {
+   "path": "data/chain-07/witnesses/w18614.txt",
+   "origin": "research/P-0056/chain-07/witnesses/w18614.txt",
+   "origin_sha256": "36c07fa08b5a19b7dfc32d929e2e92d0d3a598fc18fe679519a764a6b7bcae4c",
+   "sha256": "36c07fa08b5a19b7dfc32d929e2e92d0d3a598fc18fe679519a764a6b7bcae4c",
+   "substitutions": []
+  },
+  {
+   "path": "data/frame-cut.json",
+   "origin": "finishing/P-0056/exact-f42/kit/data/frame-cut.json",
+   "origin_sha256": "9fa713866a35cb822649b25b6b3bbd5c6033131c17a2e290f5a0e5eb1b64d391",
+   "sha256": "9fa713866a35cb822649b25b6b3bbd5c6033131c17a2e290f5a0e5eb1b64d391",
+   "substitutions": []
+  },
+  {
+   "path": "example_check.py",
+   "origin": "finishing/P-0056/exact-f42/kit/example_check.py",
+   "origin_sha256": "656a836552839db326f0733e699b8ae0172fa1ce8d7e0e97acd9fa931c991c5e",
+   "sha256": "656a836552839db326f0733e699b8ae0172fa1ce8d7e0e97acd9fa931c991c5e",
+   "substitutions": []
+  },
+  {
+   "path": "fable_check.py",
+   "origin": "finishing/P-0056/exact-f42/kit/fable_check.py",
+   "origin_sha256": "20784fd7dbd671e5054af94c7b1fe39602fb5cd2fa461ac06d76a94bbd46fbb4",
+   "sha256": "467278a9c4233a0e84f6ce002931dfa2804e7523c92d27f8ac4b3fbf824c4e0c",
+   "substitutions": [
+    {
+     "old": "Third enumeration and check of the descriptive numbers of the manuscript (kit v2.4).",
+     "new": "Third enumeration and check of the descriptive numbers of the paper.",
+     "occurrences": 1
+    },
+    {
+     "old": "  SOURCE_DIR   the kit directory `source` (pinned inputs);",
+     "new": "  SOURCE_DIR   the directory of the kit;",
+     "occurrences": 1
+    },
+    {
+     "old": "research/P-0056/",
+     "new": "data/",
+     "occurrences": 4
+    }
+   ]
+  },
+  {
+   "path": "first/independent_block_audit.py",
+   "origin": "audits/G02-CHAIN-04/2026-10-19/independent_block_audit.py",
+   "origin_sha256": "cc692de0bd610800504be1f28e5c95e6db2d5d18e1be1f2cb26879f144d64aea",
+   "sha256": "506c5cf52ff529b3800d78d7c5219fdfc5c329234be7b89e3fb02379a4e6c6b0",
+   "substitutions": [
+    {
+     "old": "PR40 coordinator: independent block enumeration, integer dual, zero-loss points.\nReuses only the coordinator's CHAIN-01 finite builder (not the research author's\nmathematical code).",
+     "new": "First implementation, part 2: independent block enumeration, integer dual, zero-loss points.\nReuses only the finite builder of part 1 (independent_check.py) and no other\nmathematical code.",
+     "occurrences": 1
+    },
+    {
+     "old": "research/P-0056/",
+     "new": "data/",
+     "occurrences": 1
+    },
+    {
+     "old": "audits/G02-CHAIN-01/2026-10-18/",
+     "new": "first/",
+     "occurrences": 1
+    },
+    {
+     "old": "prior_coordinator",
+     "new": "first_part1",
+     "occurrences": 1
+    },
+    {
+     "old": "    # Export decompositions for the coordinator and future reproducibility.",
+     "new": "    # Export decompositions for future reproducibility.",
+     "occurrences": 1
+    }
+   ]
+  },
+  {
+   "path": "first/independent_check.py",
+   "origin": "audits/G02-CHAIN-01/2026-10-18/independent_check.py",
+   "origin_sha256": "b9126e42ed8202c4c6ee99d7615182f78919294bed8dac30c7414ed01748c499",
+   "sha256": "8dac1426526e5f11a37f66847b2243f83e42e4be1aeae4fad1de9a5786cb0790",
+   "substitutions": [
+    {
+     "old": "PR29 auditor: independent finite reconstruction and certificate closure proof.\nNo project code imports. Sources: MODEL.md, accepted sliding-chain definitions.",
+     "new": "First implementation, part 1: independent finite reconstruction and certificate closure proof.\nNo imports from other programs. Source: the definitions of the scan (sliding chain).",
+     "occurrences": 1
+    }
+   ]
+  },
+  {
+   "path": "first/independent_cut.py",
+   "origin": "audits/G02-CHAIN-07/2026-10-20/independent_cut.py",
+   "origin_sha256": "cf842da730def8101dbcf3133e7fb8779bde7021dbad2a77b212e0ee5ff617b4",
+   "sha256": "5fe97df300dda7e429597f8af86efc8af2a71092743629fb319cb6c79b0e06d3",
+   "substitutions": [
+    {
+     "old": "G02 CHAIN-07 coordinator: verify the final obstruction WITHOUT CNF/SAT/LRAT.\nReuse only the accepted coordinator CHAIN-04 enumeration (itself using the\ncoordinator CHAIN-01 finite builder). No CHAIN-07 mathematical program is imported.",
+     "new": "First implementation, part 3: verify the final obstruction WITHOUT CNF/SAT/LRAT.\nReuse only the enumeration of part 2 (independent_block_audit.py, itself using the\nfinite builder of part 1). No other mathematical program is imported.",
+     "occurrences": 1
+    },
+    {
+     "old": "audits/G02-CHAIN-04/2026-10-19/",
+     "new": "first/",
+     "occurrences": 1
+    },
+    {
+     "old": "research/P-0056/",
+     "new": "data/",
+     "occurrences": 3
+    },
+    {
+     "old": "    # literal selected columns, not the search solver or CHAIN-07 diagnostic code.",
+     "new": "    # literal selected columns, not the search solver or any diagnostic code.",
+     "occurrences": 1
+    },
+    {
+     "old": "accepted coordinator CHAIN-04/CHAIN-01, replayed",
+     "new": "first implementation, parts 1 and 2, replayed",
+     "occurrences": 1
+    }
+   ]
+  },
+  {
+   "path": "lean_data_check.py",
+   "origin": "finishing/P-0056/exact-f42/kit/lean_data_check.py",
+   "origin_sha256": "7c2194ebadb4e522a0a1ebaaf929af7a3f5fad60fc40bb1dcd3ee023851a492c",
+   "sha256": "7c2194ebadb4e522a0a1ebaaf929af7a3f5fad60fc40bb1dcd3ee023851a492c",
+   "substitutions": []
+  },
+  {
+   "path": "paper_check.py",
+   "origin": "finishing/P-0056/exact-f42/kit/paper_check.py",
+   "origin_sha256": "237f218e3cb0c76d9588698e1b63e9c9fe90f71cd3535345abd09e182dae68f7",
+   "sha256": "e93f843d49eed57c9178a900d9a17adea46981b92463da89177acf4d44f481cc",
+   "substitutions": [
+    {
+     "old": "research/P-0056/",
+     "new": "data/",
+     "occurrences": 5
+    }
+   ]
+  },
+  {
+   "path": "verify.py",
+   "origin": "finishing/P-0056/exact-f42/kit/verify.py",
+   "origin_sha256": "53c011b2188ceee329751f94f26894f657549399fd9efcd763ebda879761c897",
+   "sha256": "53c011b2188ceee329751f94f26894f657549399fd9efcd763ebda879761c897",
+   "substitutions": []
+  },
+  {
+   "path": "witness/independent_zimin.cpp",
+   "origin": "audits/G02-CHAIN-02/2026-10-19/independent_zimin.cpp",
+   "origin_sha256": "24531f8416908c84d6f98e1c732e6c09c29a0b612424f2d7b7cad26e751c7839",
+   "sha256": "b02ebd6dc843b089a84d2b24901772e5cecf0007fd773ebb7e8cf06d80ecbfcd",
+   "substitutions": [
+    {
+     "old": "// Coordinator audit for PR31. No imports or dictionaries from the project.",
+     "new": "// Factor-by-factor check of a word. No imports or dictionaries from other programs.",
+     "occurrences": 1
+    }
+   ]
+  }
+ ]
+}

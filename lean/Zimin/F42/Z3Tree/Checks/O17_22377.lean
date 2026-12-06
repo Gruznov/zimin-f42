@@ -1,0 +1,52 @@
+import Zimin.F42.Z3Full.Rows303
+
+/-!
+# Full tree — order / length checks `O17_22377`: IDs 22377 … 22632
+
+`chunk_checked`: the length of `wordAt3 k` equals its class `lenOf3 k` and, below 77380, the shortlex key strictly
+increases from `k` to `k + 1` (`ordOk3`), over `List.range' 22377 256`, in 16 explicit parts of at most 16 IDs
+by `decide +kernel` (kernel reduction only) and composed with `all_append_true`.
+-/
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+namespace Zimin.F42.Z3Tree.Checks.O17_22377
+open Words Z3Core Z3Table Z3Prefix Z3Upto11 Z3Full
+def part0 : List ℕ := [22377, 22378, 22379, 22380, 22381, 22382, 22383, 22384, 22385, 22386, 22387, 22388, 22389, 22390, 22391, 22392]
+def part1 : List ℕ := [22393, 22394, 22395, 22396, 22397, 22398, 22399, 22400, 22401, 22402, 22403, 22404, 22405, 22406, 22407, 22408]
+def part2 : List ℕ := [22409, 22410, 22411, 22412, 22413, 22414, 22415, 22416, 22417, 22418, 22419, 22420, 22421, 22422, 22423, 22424]
+def part3 : List ℕ := [22425, 22426, 22427, 22428, 22429, 22430, 22431, 22432, 22433, 22434, 22435, 22436, 22437, 22438, 22439, 22440]
+def part4 : List ℕ := [22441, 22442, 22443, 22444, 22445, 22446, 22447, 22448, 22449, 22450, 22451, 22452, 22453, 22454, 22455, 22456]
+def part5 : List ℕ := [22457, 22458, 22459, 22460, 22461, 22462, 22463, 22464, 22465, 22466, 22467, 22468, 22469, 22470, 22471, 22472]
+def part6 : List ℕ := [22473, 22474, 22475, 22476, 22477, 22478, 22479, 22480, 22481, 22482, 22483, 22484, 22485, 22486, 22487, 22488]
+def part7 : List ℕ := [22489, 22490, 22491, 22492, 22493, 22494, 22495, 22496, 22497, 22498, 22499, 22500, 22501, 22502, 22503, 22504]
+def part8 : List ℕ := [22505, 22506, 22507, 22508, 22509, 22510, 22511, 22512, 22513, 22514, 22515, 22516, 22517, 22518, 22519, 22520]
+def part9 : List ℕ := [22521, 22522, 22523, 22524, 22525, 22526, 22527, 22528, 22529, 22530, 22531, 22532, 22533, 22534, 22535, 22536]
+def part10 : List ℕ := [22537, 22538, 22539, 22540, 22541, 22542, 22543, 22544, 22545, 22546, 22547, 22548, 22549, 22550, 22551, 22552]
+def part11 : List ℕ := [22553, 22554, 22555, 22556, 22557, 22558, 22559, 22560, 22561, 22562, 22563, 22564, 22565, 22566, 22567, 22568]
+def part12 : List ℕ := [22569, 22570, 22571, 22572, 22573, 22574, 22575, 22576, 22577, 22578, 22579, 22580, 22581, 22582, 22583, 22584]
+def part13 : List ℕ := [22585, 22586, 22587, 22588, 22589, 22590, 22591, 22592, 22593, 22594, 22595, 22596, 22597, 22598, 22599, 22600]
+def part14 : List ℕ := [22601, 22602, 22603, 22604, 22605, 22606, 22607, 22608, 22609, 22610, 22611, 22612, 22613, 22614, 22615, 22616]
+def part15 : List ℕ := [22617, 22618, 22619, 22620, 22621, 22622, 22623, 22624, 22625, 22626, 22627, 22628, 22629, 22630, 22631, 22632]
+def allParts : List ℕ := part0 ++ (part1 ++ (part2 ++ (part3 ++ (part4 ++ (part5 ++ (part6 ++ (part7 ++ (part8 ++ (part9 ++ (part10 ++ (part11 ++ (part12 ++ (part13 ++ (part14 ++ (part15)))))))))))))))
+theorem parts_exact : allParts = List.range' 22377 256 := by decide +kernel
+theorem part0_checked : part0.all ordOk3 = true := by decide +kernel
+theorem part1_checked : part1.all ordOk3 = true := by decide +kernel
+theorem part2_checked : part2.all ordOk3 = true := by decide +kernel
+theorem part3_checked : part3.all ordOk3 = true := by decide +kernel
+theorem part4_checked : part4.all ordOk3 = true := by decide +kernel
+theorem part5_checked : part5.all ordOk3 = true := by decide +kernel
+theorem part6_checked : part6.all ordOk3 = true := by decide +kernel
+theorem part7_checked : part7.all ordOk3 = true := by decide +kernel
+theorem part8_checked : part8.all ordOk3 = true := by decide +kernel
+theorem part9_checked : part9.all ordOk3 = true := by decide +kernel
+theorem part10_checked : part10.all ordOk3 = true := by decide +kernel
+theorem part11_checked : part11.all ordOk3 = true := by decide +kernel
+theorem part12_checked : part12.all ordOk3 = true := by decide +kernel
+theorem part13_checked : part13.all ordOk3 = true := by decide +kernel
+theorem part14_checked : part14.all ordOk3 = true := by decide +kernel
+theorem part15_checked : part15.all ordOk3 = true := by decide +kernel
+theorem chunk_checked : (List.range' 22377 256).all ordOk3 = true := by
+  rw [← parts_exact]
+  exact (all_append_true ordOk3 part0 (part1 ++ (part2 ++ (part3 ++ (part4 ++ (part5 ++ (part6 ++ (part7 ++ (part8 ++ (part9 ++ (part10 ++ (part11 ++ (part12 ++ (part13 ++ (part14 ++ (part15)))))))))))))))).mpr ⟨part0_checked, (all_append_true ordOk3 part1 (part2 ++ (part3 ++ (part4 ++ (part5 ++ (part6 ++ (part7 ++ (part8 ++ (part9 ++ (part10 ++ (part11 ++ (part12 ++ (part13 ++ (part14 ++ (part15))))))))))))))).mpr ⟨part1_checked, (all_append_true ordOk3 part2 (part3 ++ (part4 ++ (part5 ++ (part6 ++ (part7 ++ (part8 ++ (part9 ++ (part10 ++ (part11 ++ (part12 ++ (part13 ++ (part14 ++ (part15)))))))))))))).mpr ⟨part2_checked, (all_append_true ordOk3 part3 (part4 ++ (part5 ++ (part6 ++ (part7 ++ (part8 ++ (part9 ++ (part10 ++ (part11 ++ (part12 ++ (part13 ++ (part14 ++ (part15))))))))))))).mpr ⟨part3_checked, (all_append_true ordOk3 part4 (part5 ++ (part6 ++ (part7 ++ (part8 ++ (part9 ++ (part10 ++ (part11 ++ (part12 ++ (part13 ++ (part14 ++ (part15)))))))))))).mpr ⟨part4_checked, (all_append_true ordOk3 part5 (part6 ++ (part7 ++ (part8 ++ (part9 ++ (part10 ++ (part11 ++ (part12 ++ (part13 ++ (part14 ++ (part15))))))))))).mpr ⟨part5_checked, (all_append_true ordOk3 part6 (part7 ++ (part8 ++ (part9 ++ (part10 ++ (part11 ++ (part12 ++ (part13 ++ (part14 ++ (part15)))))))))).mpr ⟨part6_checked, (all_append_true ordOk3 part7 (part8 ++ (part9 ++ (part10 ++ (part11 ++ (part12 ++ (part13 ++ (part14 ++ (part15))))))))).mpr ⟨part7_checked, (all_append_true ordOk3 part8 (part9 ++ (part10 ++ (part11 ++ (part12 ++ (part13 ++ (part14 ++ (part15)))))))).mpr ⟨part8_checked, (all_append_true ordOk3 part9 (part10 ++ (part11 ++ (part12 ++ (part13 ++ (part14 ++ (part15))))))).mpr ⟨part9_checked, (all_append_true ordOk3 part10 (part11 ++ (part12 ++ (part13 ++ (part14 ++ (part15)))))).mpr ⟨part10_checked, (all_append_true ordOk3 part11 (part12 ++ (part13 ++ (part14 ++ (part15))))).mpr ⟨part11_checked, (all_append_true ordOk3 part12 (part13 ++ (part14 ++ (part15)))).mpr ⟨part12_checked, (all_append_true ordOk3 part13 (part14 ++ (part15))).mpr ⟨part13_checked, (all_append_true ordOk3 part14 (part15)).mpr ⟨part14_checked, part15_checked⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
+end Zimin.F42.Z3Tree.Checks.O17_22377

@@ -1,0 +1,2336 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{booktabs,array,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,fit}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{upquote}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{fact}[theorem]{Finite fact}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{fact}{Finite fact}{Finite facts}
+\Crefname{fact}{Finite fact}{Finite facts}
+\crefname{appendix}{Appendix}{Appendices}
+\numberwithin{equation}{section}
+
+% --- notation -------------------------------------------------------------
+\newcommand{\cF}{\mathcal F}          % Z_3-free binary words
+\newcommand{\cZ}{\mathcal Z}          % labels
+\newcommand{\cM}{\mathcal M}          % minimal instances
+\newcommand{\cT}{\mathcal T}          % transition triples
+\newcommand{\cK}{\mathcal K}          % block keys
+\newcommand{\cW}{\mathcal W}          % block walks
+\newcommand{\cA}{\mathcal A}          % affordable arcs
+\newcommand{\nn}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fl}[1]{#1^{\flat}}       % a word without its first letter
+\DeclareMathOperator{\Per}{Per}
+\DeclareMathOperator{\Dist}{Dist}
+\DeclareMathOperator{\Ret}{Ret}
+\DeclareMathOperator{\Loop}{Loop}
+\DeclareMathOperator{\lab}{lab}
+\DeclareMathOperator{\tail}{tail}
+\DeclareMathOperator{\type}{type}
+\DeclareMathOperator{\nxt}{next}
+\DeclareMathOperator{\prv}{prev}
+\DeclareMathOperator{\val}{val}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\key}{key}
+\DeclareMathOperator{\src}{src}
+\DeclareMathOperator{\tgt}{tgt}
+\DeclareMathOperator{\loss}{loss}
+\DeclareMathOperator{\Tow}{Tow}
+\newcommand{\kap}{\kappa}
+\newcommand{\Lmax}{\Lambda^{\max}}
+\newcommand{\vin}[1]{\mathrm{in}(#1)}
+\newcommand{\vout}[1]{\mathrm{out}(#1)}
+\newcommand{\START}{\mathrm{START}}
+\newcommand{\END}{\mathrm{END}}
+\newcommand{\Arr}{\mathrm{Arr}}
+\newcommand{\Dep}{\mathrm{Dep}}
+\newcommand{\rp}[1]{r^{+}_{#1}}          % excess (positive part of the reduced cost)
+\newcommand{\rn}[1]{r^{-}_{#1}}          % omission price (negative part)
+
+% --- the accompanying repository and names of the Lean development -----------
+\newcommand{\repourl}{https://github.com/Gruznov/zimin-f42}
+% Empty until the release is archived.  Then: \renewcommand{\archivenote}{ The release that corresponds to
+% this version of the paper is archived with the DOI \href{https://doi.org/<DOI>}{\nolinkurl{<DOI>}}.}
+\newcommand{\archivenote}{}
+\newcommand{\lean}[1]{\nolinkurl{#1}}  % a name or a path of the Lean development
+\newcommand{\kernelexport}{1d6c30ab8c94939ff1fa6410434c2cd737a41dfb3a868e761137d4a60fd749ab}
+\newcommand{\leantree}{faae49fce7928ba7198740f96dca846cb65a7d8de67cc642ecc5ee870b4cd853}
+
+\title[Binary words avoiding the fourth Zimin pattern]{Binary words avoiding the fourth Zimin pattern:\\ the exact threshold $f(4,2)=18\,615$}
+\author{Mikhail Gruznov}
+\AddToHook{cmd/@setauthors/after}{%
+  {\centering\footnotesize Independent Researcher, Tallinn, Estonia\\
+   \href{mailto:gruzerman@gmail.com}{\nolinkurl{gruzerman@gmail.com}}\par}}
+\date{Version 2.5, 2026-12-04}
+\subjclass[2020]{Primary 68R15; Secondary 05D10, 68V20}
+\keywords{Zimin words, unavoidable patterns, pattern avoidance, computer-assisted proof, formal proof, Lean}
+
+\begin{document}
+\begin{abstract}
+The Zimin patterns $Z_1=x_1$, $Z_{n+1}=Z_nx_{n+1}Z_n$ are the universal
+unavoidable patterns, and $f(n,q)$ denotes the least length from which
+every word over $q$ letters contains a non-erasing morphic image of $Z_n$.
+This function has tower-type growth, and for the binary case of rank four
+the published bounds were $10\,483\le f(4,2)\le 236\,489$. We prove
+$f(4,2)=18\,615$: the longest binary words avoiding $Z_4$ have length
+$18\,614$. For the upper bound we scan an avoiding word and record,
+without double counting, the overlapping minimal instances of $Z_3$ that
+it contains. A recurrence of an instance determines the scan between its
+two occurrences, and grouping these forced stretches cuts the scan into
+blocks that use pairwise disjoint sets of instances. A finite catalogue of
+all possible blocks turns every avoiding word into a path of at least the
+same weight in a finite graph. Two exact potential tables then exclude
+paths of weight $18\,615$: each confines such a path to arcs that are
+cheap for that table, and the arcs cheap for both do not reach a block
+that the first table makes compulsory. The lower bound is an explicit
+word. The finite steps are verified by programs in exact integer
+arithmetic, without an optimisation solver. The theorem is also proved
+formally in Lean~4, along the same route: the formal proof is checked by
+the kernel of Lean alone, without compiled evaluation, and has been
+checked again by an independently written kernel.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Zimin patterns and the result}\label{sec:result}
+The \emph{Zimin patterns} are the words over the variables $x_1,x_2,\dots$
+defined by
+\[
+Z_1=x_1,\qquad Z_{n+1}=Z_n\,x_{n+1}\,Z_n ,
+\]
+so that $Z_2=x_1x_2x_1$ and $Z_3=x_1x_2x_1x_3x_1x_2x_1$. A word $w$ over
+a finite alphabet \emph{contains} a pattern $p$ if some factor of $w$
+equals $h(p)$ for a morphism $h$ that sends every variable to a
+\emph{non-empty} word; different variables may have the same image.
+Otherwise $w$ \emph{avoids} $p$. A pattern is \emph{unavoidable} if, over
+every finite alphabet, all sufficiently long words contain it. By a
+theorem of Zimin and, independently, of Bean, Ehrenfeucht and McNulty, a
+pattern with $r$ distinct variables is unavoidable if and only if $Z_r$
+contains it \cite{Zimin1982,BeanEhrenfeuchtMcNulty1979}; see also
+\cite[Section~1]{RytterShur2015}.\footnote{Sections and statements of
+\cite{RytterShur2015} are cited throughout by their numbers in the
+preprint version, arXiv:1409.8235v1.} The patterns $Z_n$ are thus the
+universal unavoidable patterns, and
+\[
+f(n,q)=\min\{N:\ \text{every word of length $N$ over $q$ letters contains $Z_n$}\}
+\]
+is the quantitative form of their unavoidability. Factors of an avoiding
+word avoid, so $f(n,q)-1$ is the maximum length of a word over $q$
+letters avoiding $Z_n$.
+
+\begin{theorem}\label{thm:main}
+The longest binary words avoiding $Z_4$ have length $18\,614$. Equivalently,
+$f(4,2)=18\,615$.
+\end{theorem}
+
+\begin{corollary}\label{cor:patterns}
+Every binary word of length $18\,615$ contains every unavoidable pattern
+with at most four distinct variables.
+\end{corollary}
+\begin{proof}
+Let $p$ be unavoidable with $r\le4$ distinct variables. By the theorem
+quoted above there is a non-erasing morphism $g$ such that $g(p)$ is a
+factor of $Z_r$, and $Z_r$ is a prefix of $Z_4$. A binary word $w$ of
+length $18\,615$ has a factor $h(Z_4)$ with $h$ non-erasing; then
+$h(g(p))$ is a factor of $w$, and $h\circ g$ is non-erasing.
+\end{proof}
+For $p=Z_4$ the length $18\,615$ cannot be lowered; for other patterns it
+is only an upper bound for their thresholds. We do not classify the
+avoiding words of length $18\,614$, and we make no statement about
+$f(4,q)$ for $q\ge3$ or about $f(n,2)$ for $n\ge5$.
+
+\subsection{Context: growth and small cases}\label{sec:context}
+\emph{Growth.} For $b\ge2$ let $\Tow_b(0)=1$ and
+$\Tow_b(h+1)=b^{\Tow_b(h)}$, a tower of $h$ copies of $b$. Cooper and
+Rorabaugh \cite[Theorem~1.1]{CooperRorabaugh2014} proved
+$f(n,q)\le\Tow_{2q+1}(n-1)$ for all $n,q\ge1$. Carayol and G\"oller
+\cite[Corollary~14]{CarayolGoller2017} (see also \cite{CarayolGoller2019})
+proved $f(n,2)\ge\Tow_2(n-3)$ for $n\ge4$; a binary tower-type lower
+bound, of height $n-4$, was obtained independently by Conlon, Fox and
+Sudakov \cite[Theorem~1.2]{ConlonFoxSudakov2019}. Hence, already over two
+letters,
+\[
+\Tow_2(n-3)\le f(n,2)\le\Tow_5(n-1)\qquad(n\ge4).
+\]
+In the other regime, with $n\ge3$ fixed and $q\to\infty$, Conlon, Fox and
+Sudakov \cite[Theorems~1.1 and~2.1]{ConlonFoxSudakov2019} determine the
+height of the tower and its top exponent up to a lower-order term:
+writing $E_q(x)=q^x$,
+\[
+E_q^{\circ(n-2)}\bigl(q-o(q)\bigr)\le f(n,q)\le E_q^{\circ(n-2)}(q),
+\]
+where the upper bound holds for all $n\ge3$ and $q\ge35$. These results
+describe how fast $f$ grows; they do not determine individual values. For
+$n=4$ and $q=2$ the displayed binary bounds read
+$2\le f(4,2)\le5^{5^5}$.
+
+\emph{Small cases.} Trivially $f(1,q)=1$, and $f(2,q)=2q+1$
+\cite[Section~4.2]{RytterShur2015}. For $n=3$, Rytter and Shur
+\cite[Section~4.2]{RytterShur2015} proved
+$f(3,q)\le\sqrt e\,2^q(q+1)!+2q+1$, and Conlon, Fox and Sudakov
+\cite[Theorem~1.3]{ConlonFoxSudakov2019} showed $f(3,q)=\Theta(2^qq!)$.
+The value $f(3,2)=29$ was found by computer
+\cite{CooperRorabaugh2014,RytterShur2015}. For $n=4$ and $q=2$,
+Cooper and Rorabaugh \cite{CooperRorabaugh2014} exhibited a binary word
+of length $10\,482$ avoiding $Z_4$, and Rytter and Shur
+\cite[Section~4.2]{RytterShur2015} gave an upper bound, so that
+\[
+10\,483\le f(4,2)\le236\,489
+\]
+were the published bounds (they are tabulated in this form in
+\cite{CarayolGoller2019}). The upper bound comes from the inequality
+\begin{equation}\label{eq:RS}
+f(n+1,q)\le\bigl(f(n,q)+1\bigr)\,m(n,q)+f(n,q)
+\end{equation}
+of \cite[Lemma~4.6]{RytterShur2015}, where $m(n,q)$ is the number of
+minimal $q$-ary instances of $Z_n$ (instances none of whose proper
+factors is an instance), applied with $f(3,2)=29$ and the value
+$m(3,2)=7\,882$ reported there. The enumeration in OEIS
+A262500 \cite{OEIS_A262500} lists $1\,751$ minimal binary instances of
+$Z_3$ beginning with $0$, hence $m(3,2)=3\,502$, and our own enumeration
+(\cref{fact:tree}) agrees with it. With this count, \eqref{eq:RS} gives
+$f(4,2)\le105\,089$.\footnote{The value $7\,882$ also appears in
+\cite[Section~2.3]{Rorabaugh2015}, where it is attributed to
+\cite{RytterShur2015}. We do not know the origin of the difference. The
+bound $236\,489$ remains valid, since \eqref{eq:RS} is monotone in $m$.}
+\Cref{thm:main} places the exact value much closer to the lower bound.
+
+\subsection{Idea of the proof}\label{sec:overview}
+The proof of \eqref{eq:RS} cuts a long word into windows of length
+$f(n,q)$ separated by single letters. Every window contains a minimal
+instance of $Z_n$; if two windows contain the same one, its two
+occurrences are separated by a non-empty gap and together form an instance
+of $Z_{n+1}$; the pigeonhole principle finishes the argument. For $n=3$
+and $q=2$ this uses one fact about recurrences---an instance of $Z_3$
+cannot occur twice with a gap---but discards two kinds of information.
+First, an instance \emph{can} recur without a gap, and then the letters
+between the two occurrences are completely determined. Secondly,
+consecutive instances overlap, and only certain instances can follow a
+given one, at certain distances. Our proof keeps both, in three steps
+(\cref{fig:pipeline}).
+
+\emph{Step 1: a scan that measures length without double counting.} Read
+a binary word $W$ until an instance of $Z_3$ first appears, record the
+shortest such instance ending there---its \emph{label}---and restart the
+reading one position after the \emph{beginning} of that label. The
+restart positions advance by amounts $\lambda_1,\lambda_2,\dots$ whose
+sum is $|W|$ up to a short tail, although the recorded labels overlap
+heavily. The labels are exactly the $3\,502$ minimal instances of $Z_3$,
+and every occurrence of a label in $W$ is recorded
+(\cref{sec:scan}).
+
+\emph{Step 2: recurrences cut the scan into independent blocks.} If $W$
+avoids $Z_4$ and a label recurs, the two occurrences overlap or touch, so
+the stretch of the scan between them is one of finitely many
+\emph{loops}. Grouping interlocking loops yields \emph{blocks}; by
+construction no label occurs in two different blocks. We enumerate, by a
+small automaton, a finite \emph{catalogue} containing every block that
+can arise, with an upper bound for the length it accounts for
+(\cref{sec:blocks}).
+
+\emph{Step 3: a path problem, bounded by two certificates.} Each avoiding
+word now gives a path in a finite weighted graph whose arcs are catalogue
+entries and transitions between them, with the side condition that the
+blocks on the path use pairwise disjoint label sets; the weight of the
+path is at least $|W|$ (\cref{sec:paths}). A \emph{potential table}
+writes the weight of any such path as a constant minus non-negative
+losses. One table gives the constant $18\,616$; a path of weight at least
+$18\,615$ could then afford a loss of at most $1$, which forces it
+through one particular block. A second table, with a different
+distribution of losses, shows that every way of reaching that block
+costs too much. Neither table alone gives a bound below $18\,616$; the
+contradiction comes from intersecting the two sets of affordable arcs
+(\cref{sec:upper}).
+
+The matching lower bound is an explicit word, checked directly
+(\cref{sec:lower}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  obj/.style={draw, rounded corners=2pt, align=center, inner xsep=7pt, inner ysep=4pt,
+              font=\small, minimum width=62mm},
+  why/.style={font=\footnotesize, align=right, anchor=east},
+  fin/.style={font=\footnotesize, align=left, anchor=west},
+  node distance=9mm]
+\node[obj] (w) {binary word $W$ avoiding $Z_4$};
+\node[obj, below=of w] (c) {scan: labels $z_1,\dots,z_r$, advances
+   $\lambda_1,\dots,\lambda_r$;\\ $|W|=\sum_i\lambda_i+|\text{tail}|$};
+\node[obj, below=of c] (b) {blocks $C_1,\dots,C_K$ with pairwise\\ disjoint label sets};
+\node[obj, below=of b] (p) {valid path $P(W)$ in the graph $G$,\\ $|W|\le\val(P(W))$};
+\node[obj, below=of p] (v) {$\val(P)\le18\,614$ for every valid path $P$};
+\draw[-{Latex[length=2mm]}] (w) -- (c);
+\draw[-{Latex[length=2mm]}] (c) -- (b);
+\draw[-{Latex[length=2mm]}] (b) -- (p);
+\draw[-{Latex[length=2mm]}] (p) -- (v);
+\node[why] at ($(w.south)!0.5!(c.north)+(-4mm,0)$) {\cref{lem:chain,lem:occ-link}};
+\node[fin] at ($(w.south)!0.5!(c.north)+(4mm,0)$) {\cref{fact:tree,fact:triples}: tree, labels, triples};
+\node[why] at ($(c.south)!0.5!(b.north)+(-4mm,0)$) {\cref{lem:forced,lem:disjoint}};
+\node[fin] at ($(c.south)!0.5!(b.north)+(4mm,0)$) {\cref{fact:loops}: loops};
+\node[why] at ($(b.south)!0.5!(p.north)+(-4mm,0)$) {\cref{thm:embedding}, \cref{prop:word-path}};
+\node[fin] at ($(b.south)!0.5!(p.north)+(4mm,0)$) {\cref{fact:catalogue}: catalogue of blocks};
+\node[why] at ($(p.south)!0.5!(v.north)+(-4mm,0)$) {\cref{lem:loss,lem:two-cut}};
+\node[fin] at ($(p.south)!0.5!(v.north)+(4mm,0)$) {\cref{fact:certs}: two tables, one cut};
+\node[font=\footnotesize\itshape, anchor=east] at ($(w.north west)+(-4mm,3mm)$) {general arguments};
+\node[font=\footnotesize\itshape, anchor=west] at ($(w.north east)+(4mm,3mm)$) {finite computations};
+\end{tikzpicture}
+\caption{The upper bound. Each arrow is justified by the general
+statements named on its left and uses the finite data named on its right.
+Only the direction ``word $\Rightarrow$ path'' is needed; no path is ever
+converted back into a word.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{What is proved by argument and what by computation}\label{sec:layers}
+The proof has two layers, and a third layer that is \emph{not} part of
+it.
+\begin{enumerate}[label=(\Alph*),leftmargin=2.2em]
+\item \emph{General arguments}, proved in full in this paper: the
+properties of the scan, the forcing of loops, the disjointness of blocks,
+the theorem that every block of an avoiding word is produced by the
+automaton, the passage from words to paths, the loss identity and the
+cut criterion.
+\item \emph{Finite facts}, stated as numbered ``Finite facts'' and
+established by exhaustive computations whose specifications are given in
+\cref{app:procedures}: the tree of $Z_3$-free binary words and the labels
+(\cref{fact:tree}); the data attached to labels and the transition
+triples (\cref{fact:triples}); the loops (\cref{fact:loops}); the
+catalogue of blocks (\cref{fact:catalogue}); the values of two integer
+tables on the resulting $139\,834$ arcs and one reachability statement
+(\cref{fact:certs}); and the avoidance property of one word
+(\cref{fact:witness}). Each computation is finite, exact and
+deterministic; where a computation is an enumeration, a general lemma
+shows that the enumeration is exhaustive.
+\item \emph{Searches}, by linear programming and SAT-based local search,
+which produced the two tables and the word. Their correctness or
+optimality is never used: a table is checked by evaluating it, and the
+word by examining its factors (\cref{sec:search}).
+\end{enumerate}
+The argument is computer-assisted, and it is supported by two separate
+verifications. The programs of an accompanying verification kit
+recompute the finite facts of layer~(B) from the definitions;
+\cref{sec:finite-facts} describes what they do and how far they are
+independent of one another. In addition, the whole proof has been
+formalized in the proof assistant Lean~4: there \cref{thm:main} is derived from the
+definitions of \cref{sec:result} through formal counterparts of the
+general arguments of layer~(A) and of the finite facts of layer~(B), the
+latter in the form in which the proof uses them. The formal proof is
+checked by the kernel of Lean and by a second kernel written
+independently of it (\cref{sec:lean,sec:kernel}). The paper does not
+depend on the formalization: the proofs below are complete as written,
+and \cref{tab:lean,tab:lean-finite} relate the statements proved here to
+the theorems of the Lean development.
+
+\subsection*{Notation}
+Words are finite sequences over $\{0,1\}$. For a word $w$ we write $|w|$
+for its length, $w[i]$ for its $i$th letter ($1\le i\le|w|$) and
+$w[i..j]$ for the factor from position $i$ to position $j$, which is the
+empty word $\eps$ when $j<i$. If $w\ne\eps$, then $\fl w=w[2..|w|]$ is
+$w$ without its first letter. A word $u$ \emph{occurs in $w$ at
+position $p$} if $w[p..p+|u|-1]=u$; this occurrence \emph{starts} at $p$,
+\emph{ends} at $p+|u|-1$ and \emph{occupies} the interval $[p,p+|u|-1]$.
+A \emph{border} of $u$ is a non-empty word that is both a proper prefix
+and a proper suffix of $u$; a border $v$ is \emph{short} if $2|v|<|u|$.
+An integer $d$ with $1\le d\le|u|-1$ is a \emph{period} of $u$ if
+$u[i]=u[i+d]$ for $1\le i\le|u|-d$, and $\Per(u)$ is the set of periods
+of $u$. Intervals $[a,b]$ are intervals of integers, and for a statement
+$S$ the bracket $[S]$ is $1$ if $S$ holds and $0$ otherwise. The main
+symbols introduced later are collected in \cref{tab:notation} at the end
+of \cref{sec:blocks}.
+
+\section{Instances of Zimin patterns}\label{sec:prelim}
+
+\begin{definition}\label{def:instance}
+A word $u$ is a \emph{$Z_n$-instance} if $u=h(Z_n)$ for a morphism $h$
+with $h(x_i)\ne\eps$ for $1\le i\le n$. A word \emph{contains} $Z_n$ if
+one of its factors is a $Z_n$-instance, and is \emph{$Z_n$-free}
+otherwise.
+\end{definition}
+
+\begin{lemma}[recursive form]\label{lem:recursive}
+Let $n\ge1$. A word $u$ is a $Z_{n+1}$-instance if and only if $u=vcv$
+for some $Z_n$-instance $v$ and some word $c\ne\eps$; equivalently, if
+and only if $u$ has a short border that is a $Z_n$-instance. In
+particular, the $Z_2$-instances are the words having a short border, the
+$Z_3$-instances are the words $ABACABA$ with $A,B,C\ne\eps$, and the
+shortest $Z_n$-instances have length $2^n-1$.
+\end{lemma}
+\begin{proof}
+We have $h(Z_{n+1})=h(Z_n)\,h(x_{n+1})\,h(Z_n)$, and since $x_{n+1}$ does
+not occur in $Z_n$, the word $h(x_{n+1})$ can be chosen freely among the
+non-empty words, independently of $h(x_1),\dots,h(x_n)$. Finally,
+$u=vcv$ with $c\ne\eps$ says precisely that $v$ is a border of $u$ with
+$2|v|<|u|$. Every non-empty word is a $Z_1$-instance, which gives the
+description of $Z_2$- and $Z_3$-instances.
+\end{proof}
+
+The next observation is the separation argument behind \eqref{eq:RS}; it
+controls every recurrence considered later.
+
+\begin{lemma}[window lemma]\label{lem:window}
+Let $n\ge1$, let $v$ be a $Z_n$-instance and $w$ a word. If $v$ occurs in
+$w$ at positions $p<p'$ with $p'-p\ge|v|+1$, then $w$ contains
+$Z_{n+1}$. Consequently, if $w$ is $Z_{n+1}$-free and $v$ occurs in $w$,
+with leftmost occurrence at position $s$, then every occurrence of $v$
+in $w$ starts in $[s,s+|v|]$.
+\end{lemma}
+\begin{proof}
+$w[p..p'+|v|-1]=vcv$ with $c=w[p+|v|..p'-1]$ of length
+$p'-p-|v|\ge1$; apply \cref{lem:recursive}.
+\end{proof}
+The endpoint $s+|v|$ is allowed: two occurrences at distance exactly
+$|v|$ form the square $vv$, which has no middle part.
+
+\begin{definition}\label{def:minimal}
+A $Z_n$-instance is \emph{minimal} if none of its proper factors is a
+$Z_n$-instance. The set of minimal binary $Z_n$-instances is $\cM_n$.
+\end{definition}
+
+\begin{lemma}[spaced occurrences]\label{lem:spaced}
+A word $w$ contains $Z_{n+1}$ if and only if some $z\in\cM_n$ occurs in
+$w$ at two positions $p<p'$ with $p'-p\ge|z|+1$.
+\end{lemma}
+\begin{proof}
+The ``if'' part is \cref{lem:window}. Conversely, let $vcv$ be a factor
+of $w$, at position $a$, with $v$ a $Z_n$-instance and $c\ne\eps$. Let
+$z$ be a shortest factor of $v$ that is a $Z_n$-instance, say at
+position $t$ of $v$. A proper factor of $z$ that is a $Z_n$-instance
+would be a shorter such factor of $v$, so $z\in\cM_n$. The word $z$
+occurs in $w$ at positions $a+t-1$ and $a+t-1+|v|+|c|$, at distance
+$|v|+|c|\ge|z|+1$.
+\end{proof}
+Thus a binary word is $Z_4$-free exactly when no element of $\cM_3$
+occurs in it twice with a gap. The upper-bound proof organises the
+occurrences of the elements of $\cM_3$.
+
+\section{Labels and the scan}\label{sec:scan}
+
+\subsection{The tree of \texorpdfstring{$Z_3$}{Z3}-free words}\label{sec:tree}
+
+\begin{definition}[boundary words and labels]\label{def:tree}
+Let $\cF$ be the set of $Z_3$-free binary words. It is closed under
+taking prefixes, so it is a tree rooted at $\eps$ in which the children
+of $u$ are those of $u0,u1$ that belong to $\cF$. A \emph{boundary word}
+is a word $B=ux$ with $u\in\cF$, $x\in\{0,1\}$ and $B\notin\cF$. For a
+boundary word $B$, its \emph{label} $\lab(B)$ is the shortest suffix of
+$B$ that is a $Z_3$-instance. The set of \emph{labels} is
+$\cZ=\{\lab(B):B\text{ a boundary word}\}$.
+\end{definition}
+
+\begin{lemma}\label{lem:leaf}
+Let $B$ be a boundary word and write $B=y\,\lab(B)$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item Every factor of $B$ that is a $Z_3$-instance is a suffix of $B$;
+in particular $\lab(B)$ exists.
+\item The word $B[|y|+2..|B|]=\fl{\lab(B)}$ is $Z_3$-free.
+\item $\lab(B)\in\cM_3$.
+\end{enumerate}
+Conversely, every $z\in\cM_3$ is a boundary word with $\lab(z)=z$. Hence
+$\cZ=\cM_3$.
+\end{lemma}
+\begin{proof}
+(a) A factor of $B=ux$ that does not end at the last position is a
+factor of the $Z_3$-free word $u$. (b) A factor of $\fl{\lab(B)}$ that
+is a $Z_3$-instance would, by (a), be a suffix of $B$ shorter than
+$\lab(B)$. (c) A proper factor of $\lab(B)$ that is a $Z_3$-instance
+either ends before the last position of $B$, contradicting (a), or is a
+suffix of $B$ shorter than $\lab(B)$. Conversely, let $z\in\cM_3$. All
+factors of $z$ without its last letter are proper factors of $z$, so
+that word is $Z_3$-free and $z$ is a boundary word; no proper suffix of
+$z$ is a $Z_3$-instance, so $\lab(z)=z$.
+\end{proof}
+
+\begin{lemma}[enumeration]\label{lem:enum-tree}
+For $u\in\cF$ and $x\in\{0,1\}$, the word $ux$ belongs to $\cF$ if and
+only if no suffix of $ux$ is a $Z_3$-instance. Consequently a
+depth-first search from $\eps$ which extends a word by a letter exactly
+when the result has no suffix that is a $Z_3$-instance visits every
+element of $\cF$ and meets every boundary word; if it terminates, then
+$\cF$ is finite and both sets have been listed completely.
+\end{lemma}
+\begin{proof}
+The first assertion is \cref{lem:leaf}(a) and its proof. The search
+reaches $u\in\cF$ after its parent, by induction on $|u|$, and each
+boundary word is met when its parent is extended.
+\end{proof}
+By \cref{lem:recursive}, a word of length at least $7$ is a
+$Z_3$-instance if and only if it has a short border of length at least
+$3$ which itself has a short border; this is the test used in the search.
+
+\begin{fact}[the tree]\label{fact:tree}
+The search of \cref{lem:enum-tree} terminates. The set $\cF$ has
+$77\,381$ elements, the longest of length $28$, and there are $77\,382$
+boundary words. The set $\cZ$ of labels has $3\,502$ elements, of
+lengths $7$ to $25$.
+\end{fact}
+This recovers $f(3,2)=29$ and the count $m(3,2)=3\,502$ of
+\cite{OEIS_A262500}. From now on a \emph{label} is an element of
+$\cZ=\cM_3$: a concrete binary word, such as $0000000$ or $0101010$.
+
+\subsection{The scan}\label{sec:chain}
+The labels occurring in a word overlap heavily, so their lengths cannot
+simply be added. The scan below charges each recorded label only for the
+positions passed before the reading restarts.
+
+\begin{definition}[scan]\label{def:chain}
+Let $W$ be a binary word of length $N$. Put $p_1=1$. For $i=1,2,\dots$,
+as long as $W[p_i..N]$ contains $Z_3$, let
+\begin{itemize}[leftmargin=2em]
+\item $e_i$ be the least index such that $W[p_i..e_i]$ contains $Z_3$,
+and $B_i=W[p_i..e_i]$;
+\item $z_i=\lab(B_i)$, occupying the interval $[s_i,e_i]$ of $W$, where
+$s_i=e_i-|z_i|+1$;
+\item $\lambda_i=s_i-p_i+1$ and $p_{i+1}=s_i+1$.
+\end{itemize}
+The triple $(p_i,s_i,e_i)$ is the $i$th \emph{link}, $z_i$ is its
+\emph{label} and $\lambda_i$ its \emph{advance}. If $r$ is the number of
+links, the \emph{tail} of $W$ is $W[p_{r+1}..N]$ (all of $W$ if $r=0$).
+The sequence of links is the \emph{scan}, or \emph{chain}, of $W$.
+\end{definition}
+The scan is defined for every binary word; $Z_4$-freeness will be
+assumed only where stated.
+
+\begin{lemma}[basic properties of the scan]\label{lem:chain}
+With the notation of \cref{def:chain}:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item each $B_i$ is a boundary word, $z_i\in\cZ$, $p_i\le s_i$, and
+$\lambda_i=|B_i|-|z_i|+1\ge1$;
+\item $s_1<s_2<\dots$ and $e_1<e_2<\dots$; in particular the scan is finite;
+\item the intervals $[p_i,s_i]$, $1\le i\le r$, partition $[1,p_{r+1}-1]$,
+the tail is $Z_3$-free, and
+\begin{equation}\label{eq:length}
+N=\sum_{i=1}^r\lambda_i+\bigl|W[p_{r+1}..N]\bigr| ;
+\end{equation}
+\item for $2\le i\le r$ the word $\fl{z_{i-1}}$ is a proper prefix of
+$B_i$, and if $r\ge1$ the tail begins with $\fl{z_r}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By minimality of $e_i$ the word $W[p_i..e_i-1]$ is $Z_3$-free, so
+$B_i$ is a boundary word; its label is a suffix of $B_i$, so
+$s_i\ge p_i$. (b) The word $W[p_{i+1}..e_i]=W[s_i+1..e_i]=\fl{z_i}$ is
+$Z_3$-free by \cref{lem:leaf}(b), so $e_{i+1}>e_i$; and
+$s_{i+1}\ge p_{i+1}>s_i$. Since $e_i\le N$, the scan stops. (c) The
+intervals are consecutive because $p_{i+1}=s_i+1$, and the scan stops
+exactly when $W[p_{r+1}..N]$ is $Z_3$-free. (d) $B_i=W[s_{i-1}+1..e_i]$
+begins with $W[s_{i-1}+1..e_{i-1}]=\fl{z_{i-1}}$, properly because
+$e_{i-1}<e_i$; likewise the tail $W[s_r+1..N]$ begins with
+$W[s_r+1..e_r]=\fl{z_r}$.
+\end{proof}
+
+The scan does not record a selection of the label occurrences of $W$: it
+records all of them. This is what will make recurrences visible.
+
+\begin{lemma}[every label occurrence is a link]\label{lem:occ-link}
+Let $W$ be a binary word.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item If a label $x\in\cZ$ occurs in $W$ occupying $[a,b]$, then
+$(s_m,e_m)=(a,b)$ and $z_m=x$ for some link $m$.
+\item At most one occurrence of a label ends at any given position of $W$.
+\item Consequently the links of $W$, in order, are exactly the
+occurrences of labels in $W$ ordered by their ends, with
+$p_1=1$ and $p_{i+1}=s_i+1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The tail is $Z_3$-free, so $a<p_{r+1}$, and by \cref{lem:chain}(c)
+there is a unique $m$ with $a\in[p_m,s_m]$. The word $W[p_m..b]$ contains
+$x$, so $e_m\le b$. If $e_m<b$, then $z_m$, which occupies $[s_m,e_m]$
+with $a\le s_m$ and $e_m<b$, would be a proper factor of $x$ that is a
+$Z_3$-instance, contradicting the minimality of $x$. Hence $e_m=b$. Now
+$x$ and $z_m$ are both suffixes of $B_m$ that are $Z_3$-instances; $z_m$
+is the shortest such suffix and $x$ has no proper suffix that is a
+$Z_3$-instance, so $x=z_m$ and $a=s_m$.
+(b) Of two label occurrences with the same end, one is a suffix of the
+other; both are minimal, so they coincide.
+(c) Each link is an occurrence of its label, and conversely by (a); the
+order is that of \cref{lem:chain}(b).
+\end{proof}
+
+\begin{lemma}[restart property]\label{lem:restart}
+Let $0\le i<j\le r$ and $\delta=p_{i+1}-1$. The scan of the word
+$V=W[p_{i+1}..e_j]$, taken on its own, begins with the $j-i$ links
+$(p_k-\delta,\ s_k-\delta,\ e_k-\delta)$, $k=i+1,\dots,j$, with the same
+labels and advances as links $i+1,\dots,j$ of $W$.
+\end{lemma}
+\begin{proof}
+By induction on $k$. Suppose the links of $V$ before the $(k-i)$th are
+the shifted links $i+1,\dots,k-1$ of $W$ (nothing is assumed for
+$k=i+1$). Then the next restart position of $V$ is $p_k-\delta$. Since
+$e_k\le e_j$, the factor $W[p_k..e_k]$ lies inside $V$ and contains $Z_3$,
+while $W[p_k..e]$ is $Z_3$-free for $p_k\le e<e_k$. So the next link of
+$V$ exists, ends at $e_k-\delta$, and has the same boundary word $B_k$,
+hence the same label and start.
+\end{proof}
+
+\begin{example}[advances are not instance lengths]\label{ex:unary}
+Let $W=0^{14}$. The first $Z_3$-instance met by the scan is $0^7=W[1..7]$ (it
+is $ABACABA$ with $A=B=C=0$, and shorter words are $Z_3$-free), so the
+first link is $(1,1,7)$ and the scan restarts at position $2$. In the
+same way link $i$ is $(i,i,i+6)$ for $1\le i\le8$: eight links, all with
+label $0^7$ and advance $1$, and the tail $W[9..14]=0^6$. Identity
+\eqref{eq:length} reads $14=8\cdot1+6$. The eight recorded occurrences
+overlap (\cref{fig:chain}); the word is $Z_4$-free because $14<15$.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=6.2mm,y=4.4mm]
+\foreach \i in {1,...,14} {
+  \draw (\i-1,0) rectangle (\i,1);
+  \node at (\i-0.5,0.5) {\small $0$};
+  \node[font=\tiny] at (\i-0.5,1.4) {\i};
+}
+\foreach \i in {1,...,8} {
+  \draw[line width=0.9pt] (\i-0.92,-0.25-0.62*\i) -- (\i+5.92,-0.25-0.62*\i);
+  \fill (\i-0.5,-0.25-0.62*\i) circle (1.5pt);
+  \node[font=\scriptsize,anchor=east] at (\i-1.05,-0.25-0.62*\i) {$z_{\i}$};
+}
+\draw[decorate,decoration={brace,amplitude=4pt}] (0.05,2.0) -- (7.95,2.0)
+   node[midway,above=4pt,font=\scriptsize]{restart positions $p_1,\dots,p_8$; each advance is $1$};
+\draw[decorate,decoration={brace,amplitude=4pt}] (8.05,2.0) -- (13.95,2.0)
+   node[midway,above=4pt,font=\scriptsize]{tail $W[9..14]$};
+\end{tikzpicture}
+\caption{The scan of $0^{14}$. The bars are the eight recorded
+occurrences of the label $0^7$; the dot on bar $z_i$ marks
+$p_i=s_i=i$. Positions $9$--$14$ form the tail although they are covered
+by recorded occurrences.}
+\label{fig:chain}
+\end{figure}
+
+\subsection{Data attached to labels}\label{sec:data}
+Three numbers attached to a label bound the first advance, the tail and
+the number of recurrences; a finite set of triples describes the possible
+consecutive pairs of links.
+
+\begin{definition}\label{def:weights}
+For $z\in\cZ$ let
+\begin{align*}
+g(z)&=\max\{\,|B|-|z|+1:\ B\text{ a boundary word with }\lab(B)=z\,\},\\
+\tail(z)&=\max\{\,|u|:\ u\in\cF\text{ and }\fl z\text{ is a prefix of }u\,\},
+\end{align*}
+and let the \emph{capacity} $\kap(z)$ be the largest size of a set
+$D\subseteq\{0,1,\dots,|z|\}$ with $0\in D$ such that $|a-b|\in\Per(z)\cup\{|z|\}$
+for all distinct $a,b\in D$.
+\end{definition}
+Here $\tail(z)$ is well defined because $\fl z$ is a proper factor of the
+minimal instance $z$, hence belongs to $\cF$.
+
+\begin{lemma}\label{lem:cap}
+Let $W$ be a binary word with $r\ge1$ links.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item $\lambda_1\le g(z_1)$, and the tail of $W$ has length at most $\tail(z_r)$.
+\item If $W$ is $Z_4$-free and links $i<j$ have the same label $z$, then
+$1\le s_j-s_i\le|z|$ and $s_j-s_i\in\Per(z)\cup\{|z|\}$. Moreover, at
+most $\kap(z)$ links of $W$ have label $z$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $B_1$ is a boundary word with label $z_1$ and
+$\lambda_1=|B_1|-|z_1|+1$ (\cref{lem:chain}(a)). The tail is a
+$Z_3$-free word with prefix $\fl{z_r}$ (\cref{lem:chain}(c),(d)).
+(b) By the window lemma all occurrences of $z$ start in an interval
+$[s,s+|z|]$, so $\Delta=s_j-s_i\le|z|$. If $\Delta<|z|$, the two
+occurrences overlap in $|z|-\Delta$ positions, which gives
+$z[k]=z[k+\Delta]$ for $1\le k\le|z|-\Delta$, that is,
+$\Delta\in\Per(z)$. Hence the starts of the links labelled $z$, measured
+from the first of them, form a set $D$ as in \cref{def:weights}.
+\end{proof}
+
+\begin{definition}[transition triples]\label{def:triples}
+A \emph{transition triple} is a triple $(y,z,\lambda)$ with $y,z\in\cZ$
+and $\lambda\in\nn$ for which there is a boundary word $B$ such that
+\[
+\lab(B)=z,\qquad |B|-|z|+1=\lambda,\qquad \fl y\text{ is a proper prefix of }B .
+\]
+The set of transition triples is $\cT$; we write $\src(y,z,\lambda)=y$
+and $\tgt(y,z,\lambda)=z$, and say that the triple \emph{leads to} $z$.
+For a word with $r$ links and $2\le m\le r$, the \emph{triple of link
+$m$} is $\tau_m=(z_{m-1},z_m,\lambda_m)$.
+\end{definition}
+
+\begin{lemma}\label{lem:triples}
+$\tau_m\in\cT$ for $2\le m\le r$.
+\end{lemma}
+\begin{proof}
+Take $B=B_m$ and use \cref{lem:chain}(a),(d).
+\end{proof}
+
+\begin{fact}[label data and triples]\label{fact:triples}
+The capacity $\kap(z)$ equals $8$ for the two labels $0^7$ and $1^7$,
+equals $4$ for eight labels, among them $0101010$ and $1010101$, and
+equals $2$ for the remaining $3\,492$ labels. The maximum of $g$ is
+$22$. There are $|\cT|=77\,016$ transition triples.
+\end{fact}
+The eight labels of capacity $4$ are $0101010$, $010010010$,
+$0110110110$, $011001100110$ and their complements.
+The set $\cT$ is obtained from the boundary words: for a boundary word
+$B$ and a proper prefix $B[1..k]$ with $k\ge6$, every label $y$ with
+$\fl y=B[1..k]$ contributes $(y,\lab(B),|B|-|\lab(B)|+1)$. The capacity
+$8$ is attained in \cref{ex:unary}.
+
+\section{Recurrences, blocks and the catalogue}\label{sec:blocks}
+In a $Z_4$-free word a label can recur only at distance at most its
+length. We show that such a recurrence determines the scan between the
+two occurrences (\cref{sec:loops}), group interlocking recurrences into
+blocks (\cref{sec:blockdef}), and enumerate a finite set of abstract
+objects which contains the image of every block
+(\cref{sec:queues,sec:automaton,sec:embedding}).
+
+\subsection{What a recurrence forces}\label{sec:loops}
+
+\begin{definition}[loop words and loops]\label{def:loop}
+For $z\in\cZ$ let $\Dist(z)=\Per(z)\cup\{|z|\}$. For $d\in\Dist(z)$ the
+\emph{loop word} is
+\[
+Y_d(z)=z[1..d]\,z ,
+\]
+a word of length $d+|z|$ in which $z$ occurs at positions $1$ and $d+1$
+(at position $1$ because $d$ is a period of $z$ or $d=|z|$). Consider the
+scan of the word $\fl{Y_d(z)}$, and report its positions in the
+coordinates of $Y_d(z)$, so that it starts at position $2$. By
+\cref{lem:loop-basic}(b) below, one of its links occupies
+$[d+1,d+|z|]$. Let $y_1,\dots,y_k$ and $\lambda'_1,\dots,\lambda'_k$ be
+the labels and advances of its links up to and including that one. The
+\emph{loop} of $z$ at distance $d$ is the sequence of triples
+\[
+\Loop(z,d)=\bigl((z,y_1,\lambda'_1),\,(y_1,y_2,\lambda'_2),\,\dots,\,(y_{k-1},y_k,\lambda'_k)\bigr).
+\]
+\end{definition}
+
+\begin{lemma}[loop words]\label{lem:loop-basic}
+Let $z\in\cZ$, $d\in\Dist(z)$ and $Y=Y_d(z)$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item $Y$ is $Z_4$-free.
+\item The scan of $\fl Y$ has a link occupying $[d+1,d+|z|]$, with label
+$z$; so $\Loop(z,d)$ is well defined, and its last triple leads to $z$.
+\item Every triple of $\Loop(z,d)$ belongs to $\cT$; the first has
+source $z$; the target of each triple is the source of the next; and
+the advances of its triples sum to $d$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Since $d\le|z|$, the two occurrences of $z$ at positions $1$ and
+$d+1$ cover $Y$. Let a label $x$ occur in $Y$ occupying $[a,b]$. If
+$[a,b]$ lies inside one of these two occurrences, then $x$ is a factor
+of the minimal instance $z$ that is a $Z_3$-instance, so $x=z$ and
+$[a,b]$ is that occurrence. Otherwise $a\le d$ and $b\ge|z|+1$. Hence
+every occurrence of a label $x\ne z$ contains position $d$, so two such
+occurrences of the same $x$ overlap and their starts differ by less than
+$|x|$; and every occurrence of $z$ starts in $[1,d+1]$, so two of them
+are at distance at most $d\le|z|$. By \cref{lem:spaced}, $Y$ is
+$Z_4$-free.
+(b) The label $z$ occurs in the word $\fl Y$, occupying $[d+1,d+|z|]$ in
+the coordinates of $Y$; apply \cref{lem:occ-link}(a) to $\fl Y$.
+(c) The first link of $\fl Y$ has a boundary word $B$ that begins at
+position $2$ of $Y$. Since $Y[2..|z|]=\fl z$ is $Z_3$-free, $B$ is
+longer than $\fl z$, so $\fl z$ is a proper prefix of $B$ and
+$(z,y_1,\lambda'_1)\in\cT$. The later triples are triples of links of
+$\fl Y$ and belong to $\cT$ by \cref{lem:triples}. The chaining holds by
+construction. Finally the restart position moves from $2$ to $d+2$ in
+the course of these $k$ links, and each link moves it by its advance.
+\end{proof}
+
+\begin{lemma}[forced loop]\label{lem:forced}
+Let $W$ be $Z_4$-free and let links $i<j$ have the same label $z$. Put
+$d=s_j-s_i$. Then $d\in\Dist(z)$, $W[s_i..e_j]=Y_d(z)$, and
+\[
+(\tau_{i+1},\tau_{i+2},\dots,\tau_j)=\Loop(z,d).
+\]
+\end{lemma}
+\begin{proof}
+By \cref{lem:cap}(b), $d\in\Dist(z)$ and $d\le|z|$, so the two
+occurrences of $z$ cover $[s_i,e_j]$ and $W[s_i..e_j]=z[1..d]\,z$. By the
+restart property (\cref{lem:restart}), the scan of
+$W[p_{i+1}..e_j]=W[s_i+1..e_j]=\fl{Y_d(z)}$ begins with the shifted links
+$i+1,\dots,j$ of $W$. In the coordinates of $Y_d(z)$, link $j$ occupies
+$[d+1,d+|z|]$; it is therefore the link of \cref{lem:loop-basic}(b),
+since distinct links have distinct starts. The labels and advances of
+links $i+1,\dots,j$, together with the label $z=z_i$ preceding them, are
+by definition the triples $\tau_{i+1},\dots,\tau_j$.
+\end{proof}
+
+Two occurrences of $z$ that are \emph{consecutive} occurrences of $z$
+give a loop that does not visit $z$ on the way:
+
+\begin{definition}[first-return distances]\label{def:ret}
+For $z\in\cZ$ let
+\[
+\Ret(z)=\{\,d\in\Dist(z):\ \text{no triple of $\Loop(z,d)$ other than the last leads to }z\,\}.
+\]
+\end{definition}
+\begin{remark}\label{rem:ret}
+By \cref{lem:occ-link}, a triple of $\Loop(z,d)$ other than the last
+leads to $z$ exactly when $z$ occurs in $Y_d(z)$ at a position strictly
+between $1$ and $d+1$. Comparing overlaps, this happens if and only if
+$d=d_1+d_2$ with $d_1,d_2\in\Per(z)$. So $\Ret(z)$ consists of the
+elements of $\Dist(z)$ that are not sums of two periods of $z$; for
+instance $\Ret(0^7)=\{1\}$ and $\Ret(0101010)=\{2,7\}$. This description
+is not used below.
+\end{remark}
+
+\begin{fact}[loops]\label{fact:loops}
+There are $\sum_{z\in\cZ}|\Dist(z)|=11\,366$ pairs $(z,d)$ with
+$d\in\Dist(z)$, and $\sum_{z\in\cZ}|\Ret(z)|=11\,338$ of them have
+$d\in\Ret(z)$. The loops $\Loop(z,d)$ for these pairs are computed as in
+\cref{def:loop}.
+\end{fact}
+
+\subsection{Blocks}\label{sec:blockdef}
+\emph{From now on $W$ is a $Z_4$-free binary word with $r\ge1$ links.}
+For a link $i$ put
+\[
+\nxt(i)=\min\{j>i:\ z_j=z_i\},\qquad \prv(i)=\max\{j<i:\ z_j=z_i\},
+\]
+when these sets are non-empty. Link $i$ is \emph{open} if $\nxt(i)$
+exists and \emph{final} otherwise. For an open link $i$ let
+$d_i=s_{\nxt(i)}-s_i$; by \cref{lem:forced} and the definition of $\nxt$,
+\begin{equation}\label{eq:open}
+d_i\in\Ret(z_i)\qquad\text{and}\qquad(\tau_{i+1},\dots,\tau_{\nxt(i)})=\Loop(z_i,d_i).
+\end{equation}
+
+\begin{definition}[cut points and blocks]\label{def:J}
+For $0\le m\le r$ let
+\[
+J(m)=\max\bigl(\{m\}\cup\{\nxt(i):\ i\le m,\ i\text{ open}\}\bigr).
+\]
+An index $m$ is a \emph{cut point} if $J(m)=m$. If
+$0=c_0<c_1<\dots<c_K=r$ are the cut points, the \emph{blocks} of $W$ are
+the sets of links $C_i=\{c_{i-1}+1,\dots,c_i\}$, $1\le i\le K$.
+\end{definition}
+The function $J$ is non-decreasing with $J(m)\ge m$, $J(0)=0$ and
+$J(r)=r$, so $0$ and $r$ are cut points and the blocks partition
+$\{1,\dots,r\}$. By \eqref{eq:open}, $J(m)$ is the last link whose
+triple is already determined by the recurrences that started at or
+before $m$: every $k$ with $m<k\le J(m)$ lies in the range
+$i<k\le\nxt(i)$ of some open link $i\le m$.
+
+\begin{lemma}[labels of different blocks are disjoint]\label{lem:disjoint}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item If $i$ is open, no $m$ with $i\le m<\nxt(i)$ is a cut point.
+\item All links with a given label lie in one block.
+\item The first link of a block is the first link with its label.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) For such $m$, $J(m)\ge\nxt(i)>m$. (b) Consecutive links with the same
+label are $i$ and $\nxt(i)$, and by (a) no cut point separates them.
+(c) If $m$ is the first link of its block and $\prv(m)$ existed, it would
+lie in the same block by (b), hence not before $m$.
+\end{proof}
+
+\begin{example}[interlocking recurrences]\label{ex:alternating}
+Let $W=(01)^7$, $a=0101010$ and $b=1010101$. The scan has eight links
+$(i,i,i+6)$, $1\le i\le8$, with labels $a,b,a,b,a,b,a,b$ and advances
+$1$; the tail is $W[9..14]$. Here $\nxt(i)=i+2$ for $i\le6$, with
+$d_i=2$, and links $7$ and $8$ are final. Hence
+\[
+(J(1),\dots,J(8))=(3,4,5,6,7,8,8,8),
+\]
+and the only cut points are $0$ and $8$: the recurrences of $a$ and of
+$b$ interlock, and all eight links form one block (\cref{fig:block}).
+Its label set is $\{a,b\}$, and the advances of links $2,\dots,8$ sum to
+$7$. Each of the two labels occurs four times, which is its capacity.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=13mm,y=10mm]
+\foreach \i/\l in {1/a,2/b,3/a,4/b,5/a,6/b,7/a,8/b} {
+  \node[draw,circle,inner sep=1.5pt,minimum size=6.5mm,font=\small] (n\i) at (\i,0) {$\l$};
+  \node[font=\scriptsize] at (\i,-0.62) {\i};
+}
+\foreach \i/\j in {1/3,3/5,5/7} {\draw[-{Latex[length=1.6mm]}] (n\i) to[bend left=42] (n\j);}
+\foreach \i/\j in {2/4,4/6,6/8} {\draw[-{Latex[length=1.6mm]},densely dashed] (n\i) to[bend left=42] (n\j);}
+\node[font=\scriptsize,anchor=east] at (0.3,-0.62) {link $m$};
+\node[font=\scriptsize,anchor=east] at (0.3,-1.12) {$J(m)$};
+\foreach \i/\v in {1/3,2/4,3/5,4/6,5/7,6/8,7/8,8/8} {\node[font=\scriptsize] at (\i,-1.12) {\v};}
+\draw[thick] (8.5,-1.35) -- (8.5,0.9);
+\draw[thick] (0.42,-1.35) -- (0.42,0.9);
+\end{tikzpicture}
+\caption{The block of $(01)^7$. An arrow joins each open link $i$ to
+$\nxt(i)$ (solid for the label $a$, dashed for $b$). Every position
+between two links is spanned by an arrow, so the only cut points are $0$
+and $8$ (vertical bars).}
+\label{fig:block}
+\end{figure}
+
+\subsection{The queues of a word}\label{sec:queues}
+We now describe a block by local data that can be enumerated without
+knowing the word. At a link $m$, the triples
+$\tau_{m+1},\dots,\tau_{J(m)}$ are already determined by recurrences
+begun at or before $m$; we call this sequence a \emph{queue}. A flag on
+each queued triple records whether the link it leads to is the announced
+return of a label already met.
+
+\begin{definition}[queues of a word]\label{def:queues}
+For $1\le m\le r$ the \emph{arrival queue} and the \emph{departure queue}
+of link $m$ are the sequences of flagged triples
+\begin{align*}
+\rho_m&=\bigl(\tau_k\bigr)_{m<k\le J(m-1)}
+  &&\text{with $\tau_k$ flagged by }[\prv(k)\text{ exists and }\prv(k)\le m-1],\\
+\sigma_m&=\bigl(\tau_k\bigr)_{m<k\le J(m)}
+  &&\text{with $\tau_k$ flagged by }[\prv(k)\text{ exists and }\prv(k)\le m].
+\end{align*}
+The \emph{arrival flag} of link $m$ is $f_m=[\prv(m)\text{ exists}]$.
+Below we abbreviate ``$\prv(k)$ exists and $\prv(k)\le m$'' to
+$\prv(k)\le m$.
+\end{definition}
+The arrival queue is what the links before $m$ have determined about the
+links after $m$; the departure queue also takes into account the
+recurrence, if any, that starts at $m$ itself. Three simple remarks:
+\begin{itemize}[leftmargin=2em]
+\item $\sigma_m$ is empty exactly when $m$ is a cut point.
+\item For $k>m$, the condition $\prv(k)\le m$ says that $k=\nxt(i)$ for
+some link $i\le m$: the flag of $\tau_k$ in $\sigma_m$ is $1$ exactly when
+link $k$ is the next occurrence of the label of some link among
+$1,\dots,m$. In particular $\prv(k)=m$ if and only if $k=\nxt(m)$.
+\item If $\prv(k)=i\le m$ for some $k>m$, then $i$ is open with
+$\nxt(i)=k$, so $k\le J(m)$: the triple of every such link $k$ is in
+$\sigma_m$.
+\end{itemize}
+The queues are defined from the whole word. They do not assert that a
+left-to-right reading could predict a future recurrence; they only
+record it.
+
+In \cref{ex:alternating} all advances are $1$; writing $x^{\varphi}$ for
+a triple leading to the label $x$ with flag $\varphi$, the queues are as
+follows.
+\begin{center}
+\begin{tabular}{@{}ccclll@{}}
+\toprule
+link $m$ & label & $f_m$ & arrival queue $\rho_m$ & role & departure queue $\sigma_m$\\
+\midrule
+$1$ & $a$ & $0$ & $()$ & open, $d=2$ & $(b^0,a^1)$\\
+$2$ & $b$ & $0$ & $(a^1)$ & open, $d=2$ & $(a^1,b^1)$\\
+$3$ & $a$ & $1$ & $(b^1)$ & open, $d=2$ & $(b^1,a^1)$\\
+$4$ & $b$ & $1$ & $(a^1)$ & open, $d=2$ & $(a^1,b^1)$\\
+$5$ & $a$ & $1$ & $(b^1)$ & open, $d=2$ & $(b^1,a^1)$\\
+$6$ & $b$ & $1$ & $(a^1)$ & open, $d=2$ & $(a^1,b^1)$\\
+$7$ & $a$ & $1$ & $(b^1)$ & final & $(b^1)$\\
+$8$ & $b$ & $1$ & $()$ & final & $()$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $\Loop(a,2)=((a,b,1),(b,a,1))$ and $\Loop(b,2)=((b,a,1),(a,b,1))$.
+At link $1$ the recurrence of $a$ at distance $2$ announces the two
+triples of $\Loop(a,2)$; the second leads back to $a$ and is flagged. At link $2$ the announcement ``$a$ next'' is still
+pending and the recurrence of $b$ adds a triple behind it. At link $7$
+no further $a$ is announced, but the pending return to $b$ remains. Only
+at link $8$ is the departure queue empty.
+
+\subsection{The pending-loop automaton}\label{sec:automaton}
+The passage from $\rho_m$ to $\sigma_m$, and from $\sigma_m$ to
+$\rho_{m+1}$, obeys local rules. We collect rules of this kind into an
+automaton and enumerate its runs.
+
+\begin{definition}[abstract queues]\label{def:abstract-queue}
+A \emph{queue} is a finite sequence
+$\rho=((\tau_1,\varphi_1),\dots,(\tau_k,\varphi_k))$ of \emph{flagged
+triples} $(\tau_i,\varphi_i)\in\cT\times\{0,1\}$ such that
+$\tgt(\tau_i)=\src(\tau_{i+1})$ for $1\le i<k$; its \emph{source} is
+$\src(\tau_1)$ and its length is $|\rho|=k$. Two queues \emph{agree} if
+their sequences of triples coincide on the first $\min(|\rho|,|\rho'|)$
+positions. The \emph{merge} $\rho\sqcup\rho'$ of two agreeing queues is
+the longer of the two sequences of triples, with the flag at each
+position equal to the maximum of the flags that $\rho$ and $\rho'$ have
+at that position. For $z\in\cZ$ and $d\in\Ret(z)$, the queue
+$\overline{\Loop}(z,d)$ is $\Loop(z,d)$ with flag $1$ on its last triple
+and flag $0$ on the others.
+\end{definition}
+
+\begin{definition}[automaton]\label{def:automaton}
+The \emph{states} are the \emph{arrival states} $\Arr(z;\rho;f)$ and the
+\emph{departure states} $\Dep(z;\sigma)$, where $z\in\cZ$, $f\in\{0,1\}$
+and $\rho,\sigma$ are queues that are empty or have source $z$. The
+\emph{transitions} are:
+\begin{description}[leftmargin=1.5em,style=nextline]
+\item[Final role] $\Arr(z;\rho;f)\to\Dep(z;\rho)$, allowed if no triple
+of $\rho$ leads to $z$.
+\item[Open role with distance $d\in\Ret(z)$]
+$\Arr(z;\rho;f)\to\Dep\bigl(z;\rho\sqcup\overline{\Loop}(z,d)\bigr)$,
+allowed if
+\begin{enumerate}[label=\textup{(R\arabic*)},leftmargin=3em]
+\item no triple of $\rho$ with flag $1$ leads to $z$;
+\item $\rho$ and $\overline{\Loop}(z,d)$ agree;
+\item if some triple of $\rho$ leads to $z$, the first such triple is at
+position $|\Loop(z,d)|$ of $\rho$;
+\item it is not the case that $f=1$ and $\kap(z)=2$.
+\end{enumerate}
+\item[Forced transition] $\Dep(z;\sigma)\to\Arr(y;\sigma';\varphi)$ of
+\emph{weight} $\lambda$, if $\sigma$ is non-empty with first element
+$((z,y,\lambda),\varphi)$ and remainder $\sigma'$.
+\end{description}
+A state $\Dep(z;())$ is \emph{terminal}.
+\end{definition}
+A non-terminal departure state has exactly one outgoing transition; an
+arrival state may have several, one for each allowed role.
+
+\begin{definition}[block walks]\label{def:walk}
+A \emph{block walk} with \emph{entry label} $x$ is a finite sequence of
+transitions
+\[
+\Arr(x;();0)=\Arr_1\to\Dep_1\to\Arr_2\to\Dep_2\to\dots\to\Arr_n\to\Dep_n ,
+\]
+in which every $\Arr_i\to\Dep_i$ is a role, every $\Dep_i\to\Arr_{i+1}$
+is a forced transition, $\Dep_n$ is terminal and no earlier $\Dep_i$ is
+terminal, and which satisfies the following conditions for every label
+$u$. Write $\Arr_i=\Arr(w_i;\rho_i;f_i)$.
+\begin{enumerate}[label=\textup{(W\arabic*)},leftmargin=3em]
+\item The first $i$ with $w_i=u$ has $f_i=0$, and every later one has $f_i=1$.
+\item At most $\kap(u)$ indices $i$ have $w_i=u$.
+\item At most one index $i$ with $w_i=u$ has the final role.
+\item At most $\kap(u)-1$ indices $i$ with $w_i=u$ have an open role.
+\item The distances of the open roles at the indices $i$ with $w_i=u$
+sum to at most $|u|$.
+\end{enumerate}
+The walk has \emph{length} $n$, \emph{exit label} $w_n$, \emph{label set}
+$\{w_1,\dots,w_n\}$, \emph{key}
+$(x,\,w_n,\,\{w_1,\dots,w_n\})$, and \emph{internal advance} $\Lambda$,
+the sum of the weights of its $n-1$ forced transitions.
+\end{definition}
+
+Three comments may prevent misreadings.
+
+\emph{Soundness is all that is needed.} The catalogue defined below
+consists of the keys of all block walks, each with the largest internal
+advance among the walks having that key. Admitting additional walks can
+only add keys or raise these maxima, which weakens the final upper bound
+but cannot invalidate it. Conversely, every restriction built into
+\cref{def:automaton,def:walk} must be shown to hold for the blocks of
+$Z_4$-free words; this is the content of \cref{thm:embedding}, and it is
+the only property of the automaton that the proof uses. We do \emph{not}
+claim that every block walk comes from a word. The particular rules
+(R1)--(R4) and (W1)--(W5) were chosen because they are local, easy to
+enumerate, and strong enough for the final bound.
+
+\emph{Walks are sequences, not simple paths.} A state may occur several
+times in a walk: in the walk of $0^{14}$ (\cref{ex:walks}) the state
+$\Arr(0^7;();1)$ occurs seven times. Conditions (W1)--(W5) depend on the
+whole sequence, so an enumeration of block walks must not identify
+partial walks ending in the same state.
+
+\emph{Some conditions are redundant.} When $\kap(u)=2$, (W5) follows from
+(W4), since every distance in $\Ret(u)$ is at most $|u|$; and in a walk
+that reaches a terminal state, (W4) follows from (W2), because the last
+role taken at any label must be final (an open role puts a return to its
+label into the queue, and the walk cannot end before the queue is
+empty). They are listed because they are tested on partial walks, where
+they prune the enumeration.
+
+\begin{example}[two walks]\label{ex:walks}
+(1) For the word of \cref{ex:alternating}, the table in
+\cref{sec:queues} is a block walk: its row $m$ shows the arrival state
+$\Arr_m=\Arr(z_m;\rho_m;f_m)$, the role taken, and the departure state
+$\Dep_m=\Dep(z_m;\sigma_m)$. For instance, at $m=2$ the queue
+$\rho_2=(a^1)$ and $\overline{\Loop}(b,2)=(a^0,b^1)$ agree and merge to
+$(a^1,b^1)$; and at $m=7$ the final role is allowed because $\rho_7=(b^1)$
+has no triple leading to $a$. The walk has key $(a,b,\{a,b\})$ and
+internal advance $7$; the state $\Arr(a;(b^1);1)$ occurs three times.
+
+(2) Let $z=0^7$. Then $\Ret(z)=\{1\}$ and $\Loop(z,1)=((z,z,1))$. The
+block of $0^{14}$ (\cref{ex:unary}) is the walk in which the roles at
+$\Arr_1,\dots,\Arr_7$ are open with $d=1$ and the role at $\Arr_8$ is
+final; each departure queue $\sigma_m$, $m\le7$, is $(z^1)$. Its key is
+$(z,z,\{z\})$ and its internal advance is $7$. Conditions (W2), (W4) and
+(W5) all hold with equality: $8=\kap(z)$ arrivals, $7$ open roles, total
+distance $7=|z|$. No block walk with this key has a larger internal
+advance, since it has at most eight arrivals, joined by forced
+transitions of weight $1$.
+\end{example}
+
+\begin{lemma}[enumeration of block walks]\label{lem:finite-walks}
+Every block walk has length at most $\sum_{u\in\cZ}\kap(u)=7\,032$, and
+there are finitely many block walks. They are all produced by the
+depth-first search which, starting from each $\Arr(x;();0)$, $x\in\cZ$,
+follows every allowed role and then the forced transition, abandons a
+partial walk as soon as one of \textup{(W1)--(W5)} fails for it, and
+records a walk whenever a terminal state is reached.
+\end{lemma}
+\begin{proof}
+(W2) bounds the number of arrivals at each label, and
+$\sum_u\kap(u)=2\cdot8+8\cdot4+3\,492\cdot2$ by \cref{fact:triples}. An
+arrival state has at most $1+|\Ret(z)|$ outgoing roles and a departure
+state at most one transition, so the search tree is finite. Each of
+(W1)--(W5), once violated by an initial part of a sequence, is violated
+by every extension of it; so abandoning violating partial walks loses no
+block walk, and every block walk is reached through its own initial
+parts.
+\end{proof}
+
+\subsection{Blocks are block walks}\label{sec:embedding}
+
+\begin{theorem}[block embedding]\label{thm:embedding}
+Let $W$ be a $Z_4$-free binary word with $r\ge1$ links, and let
+$C=\{c+1,\dots,c'\}$ be one of its blocks. For $m\in C$ let
+\[
+\Arr_m=\Arr(z_m;\rho_m;f_m),\qquad \Dep_m=\Dep(z_m;\sigma_m),
+\]
+with the queues and flags of \cref{def:queues}, and let the role at
+$\Arr_m$ be final if link $m$ is final, and open with distance $d_m$ if
+link $m$ is open. Then
+\[
+\Arr_{c+1}\to\Dep_{c+1}\to\Arr_{c+2}\to\dots\to\Arr_{c'}\to\Dep_{c'}
+\]
+is a block walk. Its entry label is $z_{c+1}$, its exit label is
+$z_{c'}$, its label set is $\{z_m:m\in C\}$, and its internal advance is
+$\sum_{m=c+2}^{c'}\lambda_m$.
+\end{theorem}
+\begin{proof}
+Consecutive triples $\tau_k,\tau_{k+1}$ satisfy
+$\tgt(\tau_k)=z_k=\src(\tau_{k+1})$, and $\tau_{m+1}$ has source $z_m$;
+so $\rho_m$ and $\sigma_m$ are queues, empty or with source $z_m$, and
+the displayed objects are states.
+
+\emph{Start.} Since $c$ is a cut point, $J(c)=c$ and $\rho_{c+1}=()$;
+and $f_{c+1}=0$ by \cref{lem:disjoint}(c).
+
+\emph{Final roles.} Let $m\in C$ be final. The triples of $\rho_m$ lead
+to labels $z_k$ with $k>m$, none of which is $z_m$; so the final role is
+allowed. As $m$ is not open, $J(m)=\max(m,J(m-1))$, so $\rho_m$ and
+$\sigma_m$ have the same triples. Their flags, $[\prv(k)\le m-1]$ and
+$[\prv(k)\le m]$, could differ only if $\prv(k)=m$ for some $k>m$, which
+is impossible for a final link. Hence the final role leads from $\Arr_m$
+to $\Dep(z_m;\rho_m)=\Dep_m$.
+
+\emph{Open roles.} Let $m\in C$ be open, $j=\nxt(m)$ and $d=d_m$. By
+\eqref{eq:open}, $d\in\Ret(z_m)$ and
+$\Loop(z_m,d)=(\tau_{m+1},\dots,\tau_j)$, a sequence of length $j-m$.
+\begin{itemize}[leftmargin=2em]
+\item[(R1)] If a triple $\tau_k$ of $\rho_m$ leads to $z_m$, then
+$z_k=z_m$ with $k>m$, so $\prv(k)\ge m$ and the flag
+$[\prv(k)\le m-1]$ of $\tau_k$ in $\rho_m$ is $0$.
+\item[(R2)] Both $\rho_m$ and $\overline{\Loop}(z_m,d)$ are initial
+segments of $(\tau_{m+1},\tau_{m+2},\dots)$.
+\item[(R3)] The triples of $\rho_m$ leading to $z_m$ are the $\tau_k$
+with $m<k\le J(m-1)$ and $z_k=z_m$. The least such $k$, if there is one,
+is $j$ by the definition of $\nxt$, and $\tau_j$ is at position
+$j-m=|\Loop(z_m,d)|$ of $\rho_m$.
+\item[(R4)] If $f_m=1$, the label $z_m$ occurs at the three links
+$\prv(m)<m<j$, so $\kap(z_m)\ge3$ by \cref{lem:cap}(b).
+\end{itemize}
+So the open role with distance $d$ is allowed. The merged queue
+$\rho_m\sqcup\overline{\Loop}(z_m,d)$ has the triples
+$\tau_{m+1},\dots,\tau_{\max(J(m-1),j)}$, and
+$\max(J(m-1),j)=J(m)$ because $m$ is open with $\nxt(m)=j>m$; these are
+the triples of $\sigma_m$. At a position $k$, $m<k\le J(m)$, the merged
+flag is
+\[
+[\,k\le J(m-1)\text{ and }\prv(k)\le m-1\,]\ \vee\ [\,k=j\,].
+\]
+If $\prv(k)\le m-1$, then $\prv(k)$ is an open link with
+$\nxt(\prv(k))=k$, whence $k\le J(m-1)$; so the first bracket equals
+$[\prv(k)\le m-1]$. And $\prv(k)=m$ if and only if $k=j$. Therefore the
+merged flag is $[\prv(k)\le m-1]\vee[\prv(k)=m]=[\prv(k)\le m]$, the flag
+of $\tau_k$ in $\sigma_m$. Hence the open role leads from $\Arr_m$ to
+$\Dep_m$.
+
+\emph{Forced transitions and termination.} Let $c<m<c'$. As $m$ is not a
+cut point, $J(m)\ge m+1$ and $\sigma_m$ is non-empty. Its first element
+is $\tau_{m+1}=(z_m,z_{m+1},\lambda_{m+1})$ with flag
+$[\prv(m+1)\le m]=f_{m+1}$, and its remainder consists of the $\tau_k$,
+$m+1<k\le J(m)$, with flags $[\prv(k)\le m]$; this is $\rho_{m+1}$. So
+$\Dep_m\to\Arr_{m+1}$ is the forced transition, of weight
+$\lambda_{m+1}$, and $\Dep_m$ is not terminal. Finally $\sigma_{c'}=()$
+because $c'$ is a cut point, so $\Dep_{c'}$ is terminal.
+
+\emph{Conditions} (W1)--(W5). Fix a label $u$ occurring in the block. By
+\cref{lem:disjoint}(b) all links of $W$ with label $u$ belong to $C$;
+let there be $n_u$ of them. (W1) $f_m=0$ exactly when $m$ is the first
+link with its label. (W2) $n_u\le\kap(u)$ by \cref{lem:cap}(b). (W3)
+Only the last link with label $u$ is final. (W4) The open links with
+label $u$ are all but the last, and $n_u-1\le\kap(u)-1$. (W5) The
+distances $d_m$ of the open links with label $u$ add up to the
+difference between the starts of the last and the first link with label
+$u$, which is at most $|u|$ by \cref{lem:cap}(b).
+
+The statements about the entry label, exit label, label set and internal
+advance are read off from the construction.
+\end{proof}
+
+\begin{definition}[catalogue]\label{def:catalogue}
+Let $\cW$ be the set of all block walks, $\cK=\{\key(\omega):\omega\in\cW\}$
+the set of \emph{keys}, and for $k\in\cK$ let
+$\Lmax(k)=\max\{\Lambda(\omega):\omega\in\cW,\ \key(\omega)=k\}$. The
+\emph{catalogue} is the function $k\mapsto\Lmax(k)$ on $\cK$.
+\end{definition}
+
+\begin{corollary}[completeness of the catalogue]\label{cor:complete}
+Let $C=\{c+1,\dots,c'\}$ be a block of a $Z_4$-free binary word, and let
+$\key(C)=(z_{c+1},z_{c'},\{z_m:m\in C\})$. Then $\key(C)\in\cK$ and
+\[
+\sum_{m=c+2}^{c'}\lambda_m\le\Lmax(\key(C)).
+\]
+\end{corollary}
+\begin{proof}
+By \cref{thm:embedding} the block yields a block walk with this key and
+this internal advance.
+\end{proof}
+
+\begin{fact}[catalogue]\label{fact:catalogue}
+The search of \cref{lem:finite-walks} terminates. There are
+$|\cW|=57\,052$ block walks and $|\cK|=55\,814$ keys; the longest walk
+has $20$ arrivals. The catalogue is the table supplied in the file
+\texttt{blocks\_catalog.tsv.gz} (\cref{app:formats}). In particular
+$\Lmax(0^7,0^7,\{0^7\})=7$.
+\end{fact}
+For orientation: $3\,500$ keys are of the form $(z,z,\{z\})$ with
+$\Lmax=0$ (a label that occurs once), the label sets have at most $16$
+elements, and the largest value of $\Lmax$ is $81$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+symbol & meaning\\
+\midrule
+$\cF$, $\cZ=\cM_3$ & $Z_3$-free binary words; labels (minimal $Z_3$-instances)\\
+$\fl z$ & the word $z$ without its first letter\\
+$(p_i,s_i,e_i)$, $z_i$, $\lambda_i$ & link $i$: restart position, start and end of its label; label; advance\\
+$g(z)$, $\tail(z)$, $\kap(z)$ & bounds for the first advance, the tail, the number of occurrences\\
+$\cT$, $\tau_m=(z_{m-1},z_m,\lambda_m)$ & transition triples; triple of link $m$\\
+$\Dist(z)$, $\Ret(z)$, $\Loop(z,d)$ & admissible and first-return distances; forced loop\\
+$\nxt$, $\prv$, $J$ & next/previous link with the same label; reach of pending loops\\
+$\rho_m$, $\sigma_m$, $f_m$ & arrival queue, departure queue and arrival flag of link $m$\\
+$\Arr(z;\rho;f)$, $\Dep(z;\sigma)$ & states of the automaton\\
+$\cK$, $\Lmax$ & keys $(a,b,S)$ of block walks; catalogue\\
+$G$, $\wt(j)$, $\val(P)$ & block graph; weight of an arc; value of a path\\
+$D$, $Q$, $r_j$, $\rp{j}$, $\rn{j}$ & potential table, scale, reduced cost, excess, omission price\\
+$\Phi_Q(D)$, $\loss_{D,Q}(P)$ & bound and loss of a path under a table\\
+\bottomrule
+\end{tabular}
+\caption{Main notation.}
+\label{tab:notation}
+\end{table}
+
+\section{From words to weighted paths}\label{sec:paths}
+The catalogue replaces each block by a single weighted arc. Further arcs
+account for the transition between consecutive blocks, the first advance
+and the tail.
+
+\begin{definition}[block graph and valid paths]\label{def:graph}
+The directed multigraph $G$ has the vertices $\vin z$ and $\vout z$ for
+$z\in\cZ$ and two further vertices $\START$ and $\END$. Its arcs, with
+non-negative integer \emph{weights} $\wt(j)$, are:
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+kind & one arc $j$ for each & from $\to$ to & $\wt(j)$\\
+\midrule
+block arc & key $(a,b,S)\in\cK$ & $\vin a\to\vout b$ & $\Lmax(a,b,S)$\\
+triple arc & triple $(y,z,\lambda)\in\cT$ & $\vout y\to\vin z$ & $\lambda$\\
+start arc & label $z\in\cZ$ & $\START\to\vin z$ & $g(z)$\\
+end arc & label $y\in\cZ$ & $\vout y\to\END$ & $\tail(y)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Arcs with the same endpoints are distinct arcs. The \emph{label set} of
+a block arc $(a,b,S)$ is $S$. A \emph{valid path} is a directed path
+from $\START$ to $\END$ that visits no vertex twice and whose block arcs
+have pairwise disjoint label sets. The \emph{value} of a valid path $P$
+is $\val(P)=\sum_{j\in P}\wt(j)$, and a label is \emph{covered} by $P$ if
+it belongs to the label set of a block arc of $P$.
+\end{definition}
+By \cref{fact:tree,fact:triples,fact:catalogue}, $G$ has $7\,006$
+vertices and $55\,814+77\,016+3\,502+3\,502=139\,834$ arcs. Every path
+from $\START$ to $\END$ has the form
+\[
+\START\to\vin{a_1}\to\vout{b_1}\to\vin{a_2}\to\dots\to\vin{a_K}\to\vout{b_K}\to\END
+\qquad(K\ge1),
+\]
+alternating block arcs $\vin{a_i}\to\vout{b_i}$ with triple arcs
+$\vout{b_{i-1}}\to\vin{a_i}$. Visiting no vertex twice does not by
+itself make the label sets disjoint, since two blocks may share a label
+that is neither an entry nor an exit; disjointness is a separate
+requirement, and it is essential in \cref{lem:loss}.
+
+\begin{proposition}[word to path]\label{prop:word-path}
+Let $W$ be a $Z_4$-free binary word with $r\ge1$ links, with blocks
+$C_1,\dots,C_K$ and cut points $0=c_0<\dots<c_K=r$, and let
+$(a_i,b_i,S_i)=\key(C_i)$. Let $P(W)$ consist of the start arc of
+$a_1=z_1$, the block arcs $(a_i,b_i,S_i)$ for $1\le i\le K$, the triple
+arcs $\tau_{c_{i-1}+1}=(b_{i-1},a_i,\lambda_{c_{i-1}+1})$ for
+$2\le i\le K$, and the end arc of $b_K=z_r$. Then $P(W)$ is a valid path
+and
+\[
+|W|\le\val(P(W)).
+\]
+\end{proposition}
+\begin{proof}
+The keys belong to $\cK$ by \cref{cor:complete} and the triples to $\cT$
+by \cref{lem:triples}, so these are arcs of $G$, and they form a path
+from $\START$ to $\END$. The sets $S_i$ are pairwise disjoint by
+\cref{lem:disjoint}(b). Since $a_i,b_i\in S_i$, the $a_i$ are distinct
+and the $b_i$ are distinct, so no vertex is visited twice. By
+\eqref{eq:length}, sorting the links into first links of blocks and
+other links,
+\begin{align*}
+|W|&=\lambda_1+\sum_{i=2}^{K}\lambda_{c_{i-1}+1}
+   +\sum_{i=1}^{K}\ \sum_{m=c_{i-1}+2}^{c_i}\lambda_m
+   +\bigl|W[p_{r+1}..|W|]\bigr|\\
+&\le g(a_1)+\sum_{i=2}^{K}\lambda_{c_{i-1}+1}
+   +\sum_{i=1}^{K}\Lmax(a_i,b_i,S_i)+\tail(b_K)=\val(P(W)),
+\end{align*}
+using \cref{lem:cap}(a) for the first and last terms and
+\cref{cor:complete} for the blocks.
+\end{proof}
+The maxima $g$, $\tail$ and $\Lmax$ need not be attained simultaneously
+by any word, and a valid path need not come from a word. Neither matters
+for an upper bound.
+
+\begin{corollary}\label{cor:reduction}
+If every valid path has value at most $V$, then every $Z_4$-free binary
+word has length at most $\max(28,V)$.
+\end{corollary}
+\begin{proof}
+A word without links is $Z_3$-free, hence of length at most $28$ by
+\cref{fact:tree}; for the others apply \cref{prop:word-path}.
+\end{proof}
+
+\section{The upper bound}\label{sec:upper}
+It remains to bound the value of valid paths. This is a longest-path
+problem with a packing constraint on labels. We do not solve it; we
+exhibit two certificates and combine them.
+
+\subsection{Potential tables and the loss identity}\label{sec:potentials}
+
+\begin{definition}[potential table]\label{def:potential}
+A \emph{potential table} $D=(\pi^{\rm in},\pi^{\rm out},\eta,\mu,\nu)$
+consists of integers $\pi^{\rm in}_z$, $\pi^{\rm out}_z$ and
+$\eta_z\ge0$ for each $z\in\cZ$, and two integers $\mu,\nu$. For an arc
+$j$ let
+\[
+a_j(D)=
+\begin{cases}
+-\pi^{\rm in}_a+\pi^{\rm out}_b+\sum_{z\in S}\eta_z
+   & \text{if $j$ is the block arc $(a,b,S)$,}\\[2pt]
+\pi^{\rm in}_z-\pi^{\rm out}_y & \text{if $j$ is the triple arc $(y,z,\lambda)$,}\\[2pt]
+\pi^{\rm in}_z+\mu & \text{if $j$ is the start arc of $z$,}\\[2pt]
+-\pi^{\rm out}_y+\nu & \text{if $j$ is the end arc of $y$.}
+\end{cases}
+\]
+For a positive integer \emph{scale} $Q$, the \emph{reduced cost} of $j$
+is $r_j=a_j(D)-Q\,\wt(j)$. Its positive part $\rp{j}=\max(r_j,0)$ is
+the \emph{excess} of $j$, its negative part $\rn{j}=\max(-r_j,0)$ is
+the \emph{omission price} of $j$, and
+\[
+\Phi_Q(D)=\mu+\nu+\sum_{z\in\cZ}\eta_z+\sum_{j}\rn{j},
+\]
+the last sum being over all arcs of $G$.
+\end{definition}
+The numbers $\eta_z$ are prices for covering a label: a path can collect
+each of them at most once, because its label sets are disjoint. The
+omission prices account for the arcs that are worth more than the
+potentials allow.
+
+\begin{lemma}[loss identity]\label{lem:loss}
+Let $D$ be a potential table and $Q$ a scale. For every valid path $P$,
+\[
+Q\,\val(P)=\Phi_Q(D)-\loss_{D,Q}(P),\qquad
+\loss_{D,Q}(P)=\sum_{z\text{ not covered by }P}\eta_z
+  +\sum_{j\notin P}\rn{j}+\sum_{j\in P}\rp{j},
+\]
+and all terms of $\loss_{D,Q}(P)$ are non-negative integers. In
+particular $\val(P)\le\Phi_Q(D)/Q$. Moreover, if $\val(P)\ge V$ and
+$B=\Phi_Q(D)-QV$, then
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item every arc of $P$ has excess at most $B$;
+\item every arc with omission price greater than $B$ belongs to $P$;
+\item every label $z$ with $\eta_z>B$ is covered by $P$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let the block arcs of $P$ be $(a_i,b_i,S_i)$, $1\le i\le K$, in order.
+In $\sum_{j\in P}a_j(D)$ the start arc contributes
+$\pi^{\rm in}_{a_1}+\mu$, the $i$th block arc contributes
+$-\pi^{\rm in}_{a_i}+\pi^{\rm out}_{b_i}+\sum_{z\in S_i}\eta_z$, the
+triple arc after it contributes $\pi^{\rm in}_{a_{i+1}}-\pi^{\rm out}_{b_i}$,
+and the end arc contributes $-\pi^{\rm out}_{b_K}+\nu$. All vertex
+potentials cancel, and since the $S_i$ are pairwise disjoint,
+\[
+\sum_{j\in P}a_j(D)=\mu+\nu+\sum_{z\text{ covered by }P}\eta_z .
+\]
+Now $Q\,\wt(j)=a_j(D)-r_j$ and $r_j=\rp{j}-\rn{j}$. As $P$ uses
+each of its arcs once,
+\begin{align*}
+\Phi_Q(D)-Q\,\val(P)
+&=\sum_{z\text{ not covered}}\eta_z+\sum_j\rn{j}+\sum_{j\in P}\bigl(\rp{j}-\rn{j}\bigr)\\
+&=\sum_{z\text{ not covered}}\eta_z+\sum_{j\notin P}\rn{j}+\sum_{j\in P}\rp{j}.
+\end{align*}
+If $\val(P)\ge V$, the loss is at most $B$, and no single non-negative
+term can exceed it; this gives (i)--(iii).
+\end{proof}
+The identity holds for every table of the stated form. Finding a table
+with small $\Phi$ is an optimisation problem; checking a given table
+only requires the reduced costs of all arcs.
+
+\subsection{Combining two tables}\label{sec:cut-lemma}
+Two tables with the same bound may tolerate different arcs. A path of
+large value must be tolerated by both.
+
+\begin{lemma}[two-table cut]\label{lem:two-cut}
+Let $V$ be an integer, let $D^{(1)},D^{(2)}$ be potential tables with
+scales $Q_1,Q_2$, and suppose the \emph{budgets}
+$B_\ell=\Phi_{Q_\ell}(D^{(\ell)})-Q_\ell V$ are non-negative. Call an arc
+\emph{affordable} if its excess under $D^{(\ell)}$ is at most $B_\ell$
+for both $\ell=1,2$, and let $\cA$ be the set of affordable arcs.
+Suppose that
+\begin{itemize}[leftmargin=2em]
+\item some arc $j_0$ has omission price greater than $B_\ell$ under
+$D^{(\ell)}$ for at least one $\ell$, and
+\item there is a set $U$ of vertices with $\START\notin U$, containing
+the initial vertex of $j_0$, such that no affordable arc goes from a
+vertex outside $U$ to a vertex in $U$.
+\end{itemize}
+Then every valid path has value at most $V-1$.
+\end{lemma}
+\begin{proof}
+Let $P$ be a valid path with $\val(P)\ge V$. By \cref{lem:loss}(ii),
+$j_0\in P$; by \cref{lem:loss}(i), applied to each table, all arcs of
+$P$ are affordable. The path starts at $\START\notin U$ and reaches the
+initial vertex of $j_0$, which is in $U$; so one of its arcs goes from
+outside $U$ into $U$. This is an affordable arc entering $U$, a
+contradiction. Values are integers, so $\val(P)\le V-1$.
+\end{proof}
+The two budgets are separate constraints on the same path; they are not
+added. Any set $U$ with the stated properties suffices; it need not be
+the set of all vertices that cannot be reached from $\START$ by
+affordable arcs. If a budget were negative, \cref{lem:loss} alone would
+give $\val(P)\le V-1$. \Cref{fig:cut} illustrates the argument.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  v/.style={draw,circle,inner sep=1.2pt,minimum size=4.6mm},
+  >={Latex[length=1.8mm]}]
+\node[v] (s) at (0,0) {};
+\node[font=\scriptsize,anchor=east] at (-0.35,0) {$\START$};
+\node[v] (o1) at (2.3,1.5) {};
+\node[v] (o2) at (2.3,0) {};
+\node[v] (o3) at (2.3,-1.5) {};
+\draw[->] (s) -- (o1); \draw[->] (s) -- (o2); \draw[->] (s) -- (o3);
+\draw[rounded corners=8pt,dashed] (6.3,-2.25) rectangle (11.6,2.25);
+\node[font=\small] at (11.15,1.85) {$U$};
+\node[v] (u1) at (6.9,1.5) {};
+\node[v] (u2) at (6.9,0) {};
+\node[v] (u3) at (6.9,-1.5) {};
+\node[v] (a) at (8.9,0) {};
+\node[v] (b) at (10.8,0) {};
+\node[font=\scriptsize,anchor=south] at (8.9,0.3) {$\vin{0^7}$};
+\draw[->,line width=1pt] (a) -- node[above,font=\scriptsize]{$j_0$} node[below,font=\scriptsize]{compulsory} (b);
+\draw[->] (u1) -- (a); \draw[->] (u2) -- (a); \draw[->] (u3) -- (a);
+\draw[->,densely dotted] (o1) -- node[above,font=\scriptsize]{excess $>B_1$ under $D^{(1)}$} (u1);
+\draw[->,densely dotted] (o2) -- node[above,font=\scriptsize]{excess $>B_2$ under $D^{(2)}$} (u2);
+\draw[->,densely dotted] (o3) -- node[above,font=\scriptsize]{excess $>B_1$ under $D^{(1)}$} (u3);
+\end{tikzpicture}
+\caption{The two-table cut, schematically. A valid path of value at least
+$V$ must use the arc $j_0$, whose initial vertex lies in $U$. Every arc
+entering $U$ (dotted) exceeds the budget of at least one of the two
+tables, so no arc that such a path may use enters $U$. This is a sketch
+of the argument, not a picture of the actual graph.}
+\label{fig:cut}
+\end{figure}
+
+\subsection{The two certificates}\label{sec:certificates}
+Two tables are supplied as files (\cref{app:formats}): $D_0$, used with
+scale $1$, and $D_*$, used with scale $Q=10^8$. Let $j_0$ be the block
+arc with key $(0^7,0^7,\{0^7\})$; it goes from $\vin{0^7}$ to
+$\vout{0^7}$ and has weight $7$ (\cref{fact:catalogue}, \cref{ex:walks}).
+
+\begin{fact}[the certificates]\label{fact:certs}
+Both supplied tables are potential tables in the sense of
+\cref{def:potential} (integer entries, $\eta\ge0$), and
+\[
+\Phi_1(D_0)=18\,616,\qquad
+\Phi_Q(D_*)=1\,861\,600\,000\,083=18\,616\,Q+83 .
+\]
+The omission price of $j_0$ under $D_0$ is $25$. For $V=18\,615$ the
+budgets are $B_0=1$ and $B_*=100\,000\,083$. The supplied set $U$ of
+$2\,608$ vertices does not contain $\START$ and contains $\vin{0^7}$.
+Exactly $14\,586$ arcs go from a vertex outside $U$ to a vertex in $U$;
+of these, $1\,024$ have excess at most $B_0$ under $D_0$, and
+\[
+\min\bigl\{\text{excess under $D_*$ of }j:\ j\text{ enters }U,\ 
+  \text{excess of $j$ under $D_0$ is at most }1\bigr\}=100\,126\,431>B_* .
+\]
+Hence no affordable arc enters $U$.
+\end{fact}
+
+\begin{theorem}[upper bound]\label{thm:upper}
+Every valid path has value at most $18\,614$. Consequently every
+$Z_4$-free binary word has length at most $18\,614$.
+\end{theorem}
+\begin{proof}
+Apply \cref{lem:two-cut} with $V=18\,615$, the tables $D_0$ and $D_*$,
+the arc $j_0$ (whose omission price $25$ under $D_0$ exceeds $B_0=1$) and
+the set $U$; the hypotheses are \cref{fact:certs}. Then use
+\cref{cor:reduction}.
+\end{proof}
+
+\begin{remark}[what each table contributes]\label{rem:tables}
+By \cref{lem:loss}, $D_0$ alone gives $\val(P)\le18\,616$ and $D_*$
+alone gives $\val(P)\le18\,616+83\cdot10^{-8}$, the same integer bound.
+For the set $U$, the first table leaves $1\,024$ entering arcs within
+its budget and the second leaves $78$, but no arc is within both. In
+terms of a single inequality: a valid path of value at least $18\,615$
+would have to enter $U$ through an arc of excess at most $1$ under $D_0$,
+hence of excess at least $100\,126\,431$ under $D_*$, and
+\cref{lem:loss} for $D_*$ would give
+\[
+\val(P)\le\frac{1\,861\,600\,000\,083-100\,126\,431}{10^8}
+ =18\,614.998\,736\,52<18\,615 .
+\]
+The margin is $126\,348$ units of the scale $10^8$.
+\end{remark}
+
+\section{The lower bound and the main theorem}\label{sec:lower}
+The lower bound is given by one explicit word. Checking it does not
+involve the graph $G$ or the catalogue.
+
+\subsection{Zimin types}
+For a non-empty word $u$, the \emph{Zimin type} $\type(u)$ is the
+largest $n$ such that $u$ is a $Z_n$-instance; put $\type(\eps)=0$.
+
+\begin{lemma}\label{lem:mono}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item Every $Z_{n+1}$-instance is a $Z_n$-instance. Hence a non-empty
+word $u$ is a $Z_n$-instance if and only if $\type(u)\ge n$.
+\item If $v'$ is a $Z_n$-instance and $v'$ is a border of $v$ or
+$v'=v$, then $v$ is a $Z_n$-instance.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By induction on $n$. A $Z_2$-instance is non-empty, hence a
+$Z_1$-instance. For $n\ge2$, a $Z_{n+1}$-instance is $vcv$ with $v$ a
+$Z_n$-instance and $c\ne\eps$ (\cref{lem:recursive}); by induction $v$ is
+a $Z_{n-1}$-instance, so $vcv$ is a $Z_n$-instance. (b) For $n=1$ there
+is nothing to prove. For $n\ge2$ write $v'=xcx$ with $x$ a
+$Z_{n-1}$-instance and $c\ne\eps$. Then $x$ is a prefix and a suffix of
+$v$ and $2|x|<|v'|\le|v|$, so $v=xc'x$ with $c'\ne\eps$.
+\end{proof}
+
+\begin{lemma}[type recurrence; Rytter--Shur]\label{lem:shortborder}
+Let $u\ne\eps$. If $u$ has no short border, then $\type(u)=1$. Otherwise
+$\type(u)=1+\type(v)$, where $v$ is the longest short border of $u$.
+\end{lemma}
+\begin{proof}
+By \cref{lem:recursive}, $\type(u)\ge2$ if and only if $u$ has a short
+border. Let $v$ be the longest short border and $k=\type(v)$. Then
+$u=vcv$ with $c\ne\eps$, so $u$ is a $Z_{k+1}$-instance. Conversely, if
+$u$ is a $Z_{m+1}$-instance, it has a short border $v'$ that is a
+$Z_m$-instance; $v'$ is a prefix and a suffix of $u$ of length at most
+$|v|$, hence a border of $v$ or equal to $v$, and $v$ is a
+$Z_m$-instance by \cref{lem:mono}(b). So $m\le k$.
+\end{proof}
+This is \cite[Lemma~2.2]{RytterShur2015}; we include the proof because
+the lower bound rests on it. The longest short border of every prefix of
+a word can be maintained while reading the word, by the usual
+failure-function technique restricted to borders shorter than half the
+prefix \cite[Section~2]{RytterShur2015}; with it, the types of all
+prefixes of a word of length $\ell$ are obtained in $O(\ell)$ steps.
+
+\subsection{The witness}
+
+\begin{fact}[the witness]\label{fact:witness}
+The file \texttt{w18614.txt} contains a binary word $w$ of length
+$18\,614$, identified by the hash given in \cref{app:formats}. Each of
+its $\binom{18\,615}{2}=173\,249\,805$ non-empty factors, counted by
+position, has Zimin type at most $3$.
+\end{fact}
+
+\begin{proposition}\label{prop:lower}
+The word $w$ is $Z_4$-free. Hence $f(4,2)\ge18\,615$.
+\end{proposition}
+\begin{proof}
+By \cref{lem:mono}(a), a factor is a $Z_4$-instance if and only if its
+type is at least $4$.
+\end{proof}
+\Cref{fact:witness} is checked by computing, for every suffix of $w$,
+the types of all its prefixes with the recurrence of
+\cref{lem:shortborder}. A second check uses a different criterion
+(\cref{lem:spaced}): it lists all occurrences of the $3\,502$ labels in
+$w$ and verifies that the first and the last occurrence of each label
+start at distance at most its length.
+
+\subsection{Proof of the main theorem and a consequence}\label{sec:main-proof}
+\begin{proof}[Proof of \cref{thm:main}]
+By \cref{thm:upper} every $Z_4$-free binary word has length at most
+$18\,614$, and by \cref{prop:lower} the word $w$ attains this length.
+\end{proof}
+
+\begin{corollary}[longest words are tight everywhere]\label{cor:extremal-tightness}
+Let $W$ be a $Z_4$-free binary word of length $18\,614$, with $r$ links
+and blocks $C_1,\dots,C_K$. Then $\val(P(W))=|W|$, and
+\[
+\lambda_1=g(z_1),\qquad \bigl|W[p_{r+1}..|W|]\bigr|=\tail(z_r),\qquad
+\sum_{m\in C_i,\ m\ne\min C_i}\lambda_m=\Lmax(\key(C_i))\quad(1\le i\le K).
+\]
+\end{corollary}
+\begin{proof}
+$W$ has a link, since $|W|>28$. By \cref{prop:word-path,thm:upper},
+$18\,614=|W|\le\val(P(W))\le18\,614$. The difference
+$\val(P(W))-|W|$ in the proof of \cref{prop:word-path} is the sum of the
+non-negative numbers $g(z_1)-\lambda_1$, $\tail(z_r)-|W[p_{r+1}..|W|]|$
+and $\Lmax(\key(C_i))-\sum_{m\in C_i,\,m\ne\min C_i}\lambda_m$; all of
+them vanish.
+\end{proof}
+These are necessary conditions satisfied by every longest avoiding word,
+not a description of all such words.
+
+\begin{remark}[the witness seen through the reduction]\label{rem:witness}
+The following figures are not used in the proof; they are recomputed by
+the third program of the verification kit (\cref{app:kit}) and show how
+tight the upper-bound argument is. The scan of $w$ has $4\,694$ links, carrying
+$3\,013$ distinct labels, and a tail of length $23$; they form $1\,379$
+blocks, of which $975$ consist of a single link and the largest have
+$12$ links. In accordance with \cref{cor:extremal-tightness},
+$\val(P(w))=18\,614$. By \cref{lem:loss} the loss of $P(w)$ is $2$ under
+$D_0$ and $2Q+83$ under $D_*$. The path $P(w)$ enters the set $U$ of
+\cref{fact:certs} exactly once, through an arc whose excess is $1$ under
+$D_0$ and $100\,126\,431$ under $D_*$, the minimum appearing there. A
+valid path of value $18\,615$ would have budgets $1$ and $Q+83$ instead
+of $2$ and $2Q+83$; it could still afford the first excess but not the
+second.
+\end{remark}
+
+\subsection{Two questions}\label{sec:questions}
+The proof determines the maximal length but says little about the words
+attaining it. \emph{How many binary $Z_4$-free words of length $18\,614$
+are there, and what do they have in common?} \Cref{cor:extremal-tightness}
+gives necessary conditions, and \cref{rem:witness} describes one such
+word. Secondly, the reduction of \cref{sec:scan,sec:blocks,sec:paths}
+uses the binary alphabet and the rank $4$ only through the finite list of
+$Z_3$-free binary words. \emph{Is a reduction of this kind practicable
+for other parameters, for instance for $f(4,3)$?} We have not examined
+this.
+
+\section{Verification, formal proof and use of AI systems}\label{sec:verification}
+
+\subsection{What the programs establish}\label{sec:finite-facts}
+The finite facts are established by the programs of an accompanying
+verification kit (\cref{app:kit}). The division of labour is as follows.
+
+\emph{Supplied data.} Four objects are supplied as files: the word $w$,
+the tables $D_0$ and $D_*$, and the set $U$. They are certificates: the
+proof needs only the properties stated in
+\cref{fact:certs,fact:witness}, which are checked directly. The
+catalogue is also supplied as a file, but it is not trusted: it is
+recomputed and compared.
+
+\emph{Recomputed objects.} Everything else is reconstructed from the
+definitions of \cref{sec:scan,sec:blocks,sec:paths}: the tree $\cF$ and
+the boundary words (\cref{lem:enum-tree}), the labels and the numbers
+$g$, $\tail$, $\kap$, the triples $\cT$, the loops, all block walks
+(\cref{lem:finite-walks}), the catalogue and the $139\,834$ arcs of $G$.
+\Cref{app:procedures} specifies each computation. The two enumerations
+are exhaustive by \cref{lem:enum-tree,lem:finite-walks}; a depth guard
+makes the first one fail rather than stop early.
+
+\emph{Checks.} With these objects the programs evaluate the reduced
+costs of all arcs under both tables and the numbers $\Phi_1(D_0)$,
+$\Phi_Q(D_*)$; they check the sign conditions of \cref{def:potential},
+the omission price of $j_0$, and that no affordable arc enters the
+supplied set $U$. They also recompute the set of all vertices not
+reachable from $\START$ by affordable arcs and find it equal to $U$; the
+proof does not need this equality. All arithmetic is in exact integers;
+the scale $Q=10^8$ is part of the certificate, not a rounding device.
+The word is checked as described after \cref{prop:lower}.
+
+\emph{Redundancy and its limits.} The upper-bound computations are
+carried out by three programs. The second was written from the
+definitions of an earlier edition of this paper and the third from those
+of the present one, each within the same project and after its author
+had read the earlier programs. The three share no code, but they are not
+independent in the sense of having been written in ignorance of one
+another. Each of them enumerates the block walks from all $3\,502$ entry
+labels and compares the resulting table with the supplied catalogue key
+by key and value by value: a missing key, an additional key or a
+different value is an error, and no count or hash is used in place of
+this comparison. The outputs of the first two programs are also compared
+with each other on all arcs (endpoints, weights, label sets), on the
+reduced costs under $D_0$ and on the set $U$; the remaining intermediate
+objects and the inequalities for $D_*$ are recomputed and checked by
+each program separately. The third program evaluates both tables on the
+arcs formed from the catalogue and from its own triples, and recomputes
+$U$. The all-factor check of $w$ is a separate program, which first
+tests its implementation of \cref{lem:shortborder} against a direct
+evaluation of the definition on all binary words of length at most $16$.
+
+\emph{Negative controls.} The first two programs apply fifteen
+deliberate corruptions to the tables, the cut and the word and verify
+that each is rejected; these exercise the checking of the certificates.
+The third program applies four corruptions to the supplied catalogue and
+verifies that the comparison of the two tables rejects each: the key
+$(0^7,0^7,\{0^7\})$ is deleted; its value is lowered from $7$ to $6$;
+its value is raised to $8$; a key that no block walk has is added. The
+first two corruptions are rejected a second time by the block of the
+word $0^{14}$ (\cref{ex:walks}), whose key is then absent, respectively
+whose internal advance $7$ then exceeds the recorded value. The third
+program also compares with the catalogue the blocks of all $Z_4$-free
+binary words of length $20$ and of several thousand random $Z_4$-free
+words of length up to $1\,500$. No such test can
+show that an enumeration is complete: completeness rests on
+\cref{lem:enum-tree,lem:finite-walks}, and the agreement of the three
+programs guards against errors of implementation, not against an error
+shared by the definitions that they implement.
+
+\emph{What is not computed.} No program of the kit verifies the general
+statements of \cref{sec:prelim,sec:scan,sec:blocks,sec:paths,sec:upper};
+they are proved in the text. Their formal counterparts are theorems of
+the Lean development described next.
+
+\subsection{The formal proof in Lean}\label{sec:lean}
+\Cref{thm:main} has been formalized and proved in the proof assistant
+Lean~4 \cite{MouraUllrich2021}, version~4.19.0, with its mathematical
+library Mathlib \cite{Mathlib2020}. The development accompanies this
+paper (\cref{sec:availability,app:lean}).
+
+\emph{The statement.} A binary word is a list of Booleans. The file
+\lean{Zimin/Words.lean} defines the patterns over the variables
+$0,1,2,\dots$ by $\mathtt{zimin}\;0=()$ and
+$\mathtt{zimin}\;(n+1)=\mathtt{zimin}\;n\cdot(n)\cdot\mathtt{zimin}\;n$,
+so that $\mathtt{zimin}\;n$ is $Z_n$ with $x_{i+1}$ renamed $i$; the
+predicate $\mathtt{MorphicInstance}\;n\;v$, which says that $v$ is the
+image of $\mathtt{zimin}\;n$ under a substitution of words for the
+variables whose values at $0,\dots,n-1$ are non-empty (equal values are
+allowed); the predicate $\mathtt{Factor}\;v\;w$, which says that $w=avb$
+for some words $a$ and $b$; and $\mathtt{MorphicFree}\;n\;w$, which says
+that no $v$ satisfies both $\mathtt{MorphicInstance}\;n\;v$ and
+$\mathtt{Factor}\;v\;w$. These are the notions of \cref{sec:result}. The
+two final theorems, in the file \lean{Zimin/Main.lean}, are
+\begin{align*}
+&\mathtt{longest\_Z4\_free\_binary\_word}:\\
+&\qquad\bigl(\exists w,\ |w|=18\,614\ \wedge\ \mathtt{MorphicFree}\;4\;w\bigr)\ \wedge\
+  \bigl(\forall w,\ \mathtt{MorphicFree}\;4\;w\to|w|\le18\,614\bigr),\\[3pt]
+&\mathtt{f\_4\_2}:\\
+&\qquad\bigl(\forall w,\ |w|=18\,615\to\exists v,\ \mathtt{MorphicInstance}\;4\;v\wedge\mathtt{Factor}\;v\;w\bigr)\ \wedge{}\\
+&\qquad\forall m,\ \bigl(\forall w,\ |w|=m\to\exists v,\ \mathtt{MorphicInstance}\;4\;v\wedge\mathtt{Factor}\;v\;w\bigr)\to18\,615\le m,
+\end{align*}
+where $w$ and $v$ range over binary words, $m$ over the natural numbers,
+and $|w|$ is the length of the list $w$. The first theorem is the first
+sentence of \cref{thm:main}. The second says that $18\,615$ is the least
+$N$ such that every binary word of length $N$ contains $Z_4$, which is
+the definition of $f(4,2)$. A reader who wishes to rely on the formal
+proof has to compare with \cref{sec:result} only these four definitions
+and two statements.
+
+\emph{What is trusted.} Lean accepts a theorem only when its kernel, a
+small program, has checked a complete proof term. All computations of
+the present proof are evaluations of closed terms by the kernel itself
+(the large ones through the tactic \texttt{decide} with the option
+\texttt{kernel}). The
+development does not use \texttt{native\_decide}, which would trust
+compiled code; it contains no \texttt{sorry} and declares no axiom. The
+two final theorems depend on the three standard axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}, and on no other. What
+remains to be trusted is the kernel (in two implementations,
+\cref{sec:kernel}), the reading of the definitions and statements above,
+and the machines on which the kernels ran.
+
+\emph{The route.} The formal proof follows the route of this paper, and
+the comments of its source files cite the statements of this paper by
+their numbers. \Cref{tab:lean,tab:lean-finite} list the correspondence.
+The formal proof differs from the presentation above in four respects.
+\begin{itemize}[leftmargin=2em]
+\item \emph{The numerical parameters enter as bounds.} The general
+theorems are proved for arbitrary functions that bound from above the
+quantities $\kap$, $g$, $\tail$ of \cref{def:weights} and the internal
+advances of the block walks with a given key; this is all that the proofs
+of \cref{thm:embedding} and \cref{prop:word-path} use. The finite facts
+supply such bounds.
+\item \emph{The finite facts are checks by the kernel.} The kernel
+evaluates checking functions on data stored in the source files, and a
+proved lemma states what a successful check means. For
+\cref{fact:tree} the $77\,381$ words are stored; the kernel checks that
+each of them is $Z_3$-free and that each of its two extensions by a
+letter is in the list or contains $Z_3$, and the formal counterpart of
+\cref{lem:enum-tree} concludes that the list is $\cF$, length by length
+up to $28$ and then for all lengths. For
+\cref{fact:catalogue} the kernel runs, from each of the $1\,751$ entry
+labels that begin with $0$, a search that visits every block walk of
+\cref{lem:finite-walks} with this entry label, and possibly further
+branches, and checks at every walk it completes that the $55\,814$ block
+arcs of the stored graph include an arc with the key of the walk and with
+weight at least its internal advance; the result is transferred to the
+complementary entry labels through the symmetry of the stored tables
+under the exchange of the two letters, which is checked as well. The
+formal proof thus establishes the inequality of \cref{cor:complete} for
+the stored weights. It does not establish the remaining assertions of
+\cref{fact:catalogue}---the exact numbers of block walks and of keys, the
+length of the longest walk, and the fact that every stored key and weight
+is attained---which the upper bound does not need. For \cref{fact:certs}
+the stored data
+are the $139\,834$ arcs with their endpoints, weights and label sets, the
+two tables and the set $U$; the kernel evaluates $\Phi$ for both tables
+and checks, arc by arc, that every arc entering $U$ has excess greater
+than $1$ under $D_0$ or greater than $100\,000\,083$ under $D_*$. This is
+the last sentence of \cref{fact:certs}; the counts $2\,608$, $14\,586$
+and $1\,024$ and the minimum $100\,126\,431$ stated there are not part of
+the formal proof.
+\item \emph{The stored graph is numerical.} Its arcs carry numbers for
+their endpoints and labels. Every arc of the graph of \cref{def:graph},
+formed with the bounds above, is shown to be matched by a stored arc
+with the corresponding endpoints, no labels other than its own and at
+least its weight; a general lemma then sends valid paths to valid paths
+of the stored graph of at least the same value.
+\Cref{lem:loss,lem:two-cut} are proved for arbitrary graphs of this
+kind, and the first sentence of \cref{thm:upper} for the stored one.
+\item \emph{The witness is checked by distances.} The lower bound uses
+the criterion of \cref{lem:spaced} instead of Zimin types: for every
+label $z$ the kernel verifies that all occurrences of $z$ in the word
+start in one interval of $|z|+1$ consecutive positions.
+\Cref{lem:mono,lem:shortborder} are not formalized.
+\end{itemize}
+Also not formalized are the illustrations that follow the first
+equivalence in \cref{lem:recursive}, \cref{lem:spaced} for $n\ne3$,
+\cref{cor:patterns,cor:extremal-tightness},
+\cref{rem:tables,rem:witness}, the descriptive figures that the proof
+does not use, and the programs of the kit.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.325\textwidth}@{}}
+\toprule
+this paper & Lean theorems & file in \lean{Zimin/}\\
+\midrule
+\cref{def:instance}, \cref{lem:recursive} (first equivalence) & \lean{morphic_recursive}, \lean{instance_iff_morphic} & \lean{Words.lean}\\
+\cref{lem:window} & \lean{window}, \lean{free_window} & \lean{Words.lean}\\
+\cref{lem:spaced} for $n=3$ & \lean{contains4_iff_spaced} & \lean{F42/BlockWalks/Spaced.lean}\\
+\cref{lem:leaf}(a), (c), converse & \lean{boundary_factor_suffix}, \lean{boundary_shortest_minimal}, \lean{minimal_boundary}, \lean{minimal_self_shortest} & \lean{F42/Semantics.lean}\\
+\cref{lem:enum-tree} & \lean{free_extension_iff}, \lean{closure_complete_upto} & \lean{F42/Semantics.lean}, \lean{F42/Z3Upto11/Bounded.lean}\\
+\cref{def:chain}, \cref{lem:chain} & \lean{scan_exists_unique}, \lean{scan_links}, \lean{scan_mono}, \lean{scan_restarts}, \lean{scan_partition}, \lean{scan_tail}, \lean{scan_prefixes} & \lean{F42/BlockWalks/Basic.lean}\\
+\cref{lem:occ-link} & \lean{scan_occ_link}, \lean{label_end_unique}, \lean{scan_occ_exact} & \lean{F42/BlockWalks/Occ.lean}\\
+\cref{lem:restart} & \lean{scan_restart} & \lean{F42/BlockWalks/Restart.lean}\\
+\cref{lem:cap,lem:triples} & \lean{scan_first_adv_le}, \lean{scan_tail_le}, \lean{scan_same_label}, \lean{scan_label_count_le}, \lean{scan_triples} & \lean{F42/BlockWalks/Data.lean}\\
+\cref{def:loop}, \cref{lem:loop-basic} & \lean{loopWord_free4}, \lean{loop_exists_unique}, \lean{loop_triples} & \lean{F42/BlockWalks/Loop.lean}\\
+\cref{lem:forced} & \lean{forced_loop} & \lean{F42/BlockWalks/Forced.lean}\\
+\eqref{eq:open}, \cref{def:J}, \cref{lem:disjoint} & \lean{open_loop}, \lean{blocks_partition}, \lean{open_no_cut}, \lean{same_label_block}, \lean{block_head_first} & \lean{F42/BlockWalks/Blocks.lean}\\
+\cref{lem:finite-walks} & \lean{walk_length_le}, \lean{recorded_iff}, \lean{walks_finite} & \lean{F42/BlockWalks/Automaton.lean}\\
+\cref{thm:embedding} & \lean{block_embedding}, \lean{blocks_are_walks} & \lean{F42/BlockWalks/Embedding.lean}\\
+\cref{cor:complete}, \cref{prop:word-path}, \cref{cor:reduction} & \lean{catalogue_complete}, \lean{word_path}, \lean{reduction} & \lean{F42/BlockWalks/WordPath.lean}\\
+\cref{cor:reduction} through the stored graph & \lean{valid_transfer}, \lean{length_le_of_realizes} & \lean{F42/BlockWalks/Transfer.lean}\\
+\cref{lem:loss} & \lean{loss_identity}, \lean{necessary_conditions} & \lean{Certificates.lean}\\
+\cref{lem:two-cut} & \lean{two_certificate_cut} & \lean{Certificates.lean}\\
+\cref{ex:unary,ex:alternating,ex:walks} & \lean{example_unary14}, \lean{example_block01}, \lean{example_queues01}, \lean{example_walk_z0} & \lean{F42/BlockWalks/Example.lean}, \lean{F42/BlockWalks/BlockExample.lean}, \lean{F42/BlockWalks/QueueExample.lean}\\
+\bottomrule
+\end{tabular}
+\caption{The general arguments of this paper and their counterparts in
+the Lean development. Names are given without their namespaces. The
+comments of the Lean sources cite statements and displayed formulas by
+the numbers used here.}
+\label{tab:lean}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.225\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.325\textwidth}@{}}
+\toprule
+this paper & Lean theorems & file in \lean{Zimin/}\\
+\midrule
+\cref{fact:tree}: the tree & \lean{completeFull}, \lean{unavoidable29}, \lean{free28_exists}, \lean{wordsFull_nodup}, \lean{wordsFull_counts} & \lean{F42/Z3Tree/FullTree.lean}, \lean{F42/Z3Tree/CountFull.lean}\\
+\cref{fact:tree}: boundary words, labels & \lean{bWords_mem}, \lean{bWords_nodup}, \lean{bWords_length}, \lean{labels_exact}, \lean{labels_length}, \lean{labels_len_bounds} & \lean{F42/LabelDictionary/Count.lean}, \lean{F42/LabelDictionary/Dictionary.lean}\\
+\cref{fact:triples}: capacities & \lean{cap_bound}, \lean{cap_attained}, \lean{cap_counts}, \lean{walk_length_le_7032} & \lean{F42/BlockCatalogue/CapacityBounds.lean}, \lean{F42/BlockCatalogue/CapacityTable.lean}\\
+\cref{fact:triples}: $g$, $\tail$, triples & \lean{g_greatest}, \lean{g_max}, \lean{tail_greatest}, \lean{triples_exact} & \lean{F42/LabelTables/GRange/Greatest.lean}, \lean{F42/LabelTables/TableFacts.lean}, \lean{F42/LabelTables/TailRange/Greatest.lean}, \lean{F42/LabelTables/TripleCover/ZeroExact.lean}\\
+\cref{fact:loops} & \lean{dist_iff}, \lean{ret_iff}, \lean{ret_sound}, \lean{ret_complete}, \lean{loops_counts} & \lean{F42/BlockCatalogue/RetFact.lean}\\
+\cref{fact:catalogue}, as a bound & \lean{catalogue_covers} & \lean{F42/BlockCatalogue/UpperBound.lean}\\
+\cref{def:graph}: the stored arcs & \lean{arc_families}, \lean{family_cardinalities}, \lean{start_at}, \lean{end_at}, \lean{triple_at}, \lean{realizes_exists} & \lean{F42/LabelGraph/Correspondence.lean}, \lean{F42/BlockCatalogue/CoverTransfer.lean}\\
+\cref{fact:certs}, as used in \cref{thm:upper} & \lean{dimensions}, \lean{scales}, \lean{prices_nonnegative}, \lean{mandatory_omission}, \lean{start_out}, \lean{mandatory_tail}, \lean{summary}, \lean{phi0}, \lean{phi1} & \lean{NumericalPremises.lean}, \lean{GraphCheck/Complete.lean}\\
+\cref{thm:upper} & \lean{upper}, \lean{z4_free_length_le} & \lean{GraphCheck/Complete.lean}, \lean{F42/BlockCatalogue/UpperBound.lean}\\
+\cref{fact:witness}, \cref{prop:lower} & \lean{witness_length}, \lean{witness_free} & \lean{F42/Lower/Witness.lean}\\
+\cref{thm:main} & \lean{longest_Z4_free_binary_word}, \lean{f_4_2} & \lean{Main.lean}\\
+\bottomrule
+\end{tabular}
+\caption{The finite facts and the main statements of this paper and their
+counterparts in the Lean development. Names are given without their
+namespaces.}
+\label{tab:lean-finite}
+\end{table}
+
+\emph{The same data.} The Lean sources contain their own copies of the
+finite data. A program of the kit (stage~6 in \cref{app:kit}) reads these
+copies from the source text and compares them with the data used above.
+They are identical: the $139\,834$ stored arcs agree, in endpoints,
+weights and label sets, with the arcs that the first implementation
+recomputes from the definitions and the catalogue (on both sides the
+labels are numbered in lexicographic order); the two stored tables
+and the stored set $U$ agree with the supplied files; and the word of the
+formal proof is the word $w$ of \cref{fact:witness}. The formal proof is
+therefore about the graph, the certificates and the word of
+\cref{sec:paths,sec:upper,sec:lower}.
+
+\emph{Size.} The development has $4\,595$ modules, the file of
+definitions among them, besides the file of the final statements and the
+root of the library. Most of them
+are generated tables with their kernel checks: $1\,888$ modules complete
+the tree of $Z_3$-free words beyond length $12$, $1\,126$ evaluate the
+two tables on the arcs, $502$ establish the label data and the triples,
+and $388$ the capacities, the loops and the covering of the block walks.
+The general arguments from the scan onwards
+(\cref{sec:chain} to \cref{sec:paths}), the criterion of
+\cref{lem:spaced}, the examples and the transfer to the stored graph are
+in the $19$ modules of the directory \lean{Zimin/F42/BlockWalks}, about
+$4\,200$ lines. A build of the whole development from source, with one
+compiler process at a time, took $27$~hours $39$~minutes on an x86-64
+Linux server; its memory use peaked at $10.64$~GiB.
+
+\subsection{A second kernel}\label{sec:kernel}
+The kernel of Lean is itself a program. To guard against an error in it,
+the proof was checked again by \texttt{nanoda} \cite{nanoda}, a type
+checker for Lean~4 written independently in Rust. The two final theorems
+and the two theorems of the development that they restate were exported
+by the program \texttt{lean4export} \cite{lean4export}, with everything
+on which they depend in the development, in Mathlib and in the core
+library of Lean: $422\,888$ declarations. \texttt{nanoda} checked all of
+them again---types, definitions, inductive types and proof terms---and
+reported no type-checking error. It was configured to reject every axiom
+other than the three named in \cref{sec:lean}. Its only message, issued
+after the check, was that it could not print the list of axioms; the
+three axioms were read from the export by the program described next.
+The check ran on a single thread for $7.24$~hours, and its memory use
+peaked at $2.62$~GiB. A separate program decoded the export and compared
+the four exported statements and the definitions on which they depend
+with a reference export, built only from the definitions and from the
+statements without their proofs, and the three axioms with a reference
+copy of them; they coincide.
+
+Both kernels implement the same type theory, and the second one reads an
+export produced by a Lean program. The second check therefore guards
+against an implementation error in the kernel of Lean, not against a
+flaw that the two checks would share.
+
+\subsection{How the word and the tables were found}\label{sec:search}
+The word was found by searches over sequences of blocks, including
+large-neighbourhood and SAT-based searches guided by reduced costs;
+candidate paths were converted into words, and the words were checked
+for avoidance. The table $D_0$ was found by linear programming. The table
+$D_*$ came from an interior-point dual solution, converted to integers
+at the scale $10^8$; the aim of this second computation was a different
+distribution of reduced costs at essentially the same objective value,
+not a smaller bound. Intersecting
+the arcs tolerated by the two tables and computing reachability produced
+the set $U$. None of these procedures is part of the proof: it uses only
+the resulting integer tables, the set $U$ and the word, whose required
+properties are verified as described above.
+
+\subsection{Use of AI systems}\label{sec:ai}
+This work was developed through intensive use of large language models
+throughout the mathematical research, the software development and the
+preparation of the manuscript. OpenAI's ChatGPT~6 Astra served as the
+lead model, coordinating the research programme and contributing to the
+development and critical examination of the mathematical arguments, the
+verification code and the manuscript. Anthropic's Claude Opus~5.5 and
+Claude Fable~5.1 were used extensively in research and implementation
+tasks, in computational experiments, and in the preparation and internal
+review of the paper. Their use was not limited to language editing:
+model-generated contributions included proposed mathematical
+constructions, proof strategies, algorithms, and substantial parts of
+both the search code and the verification code. The text of the present
+edition was prepared by Anthropic's Claude Fable~5.2, on the basis of its
+independent re-reading and rewriting of an earlier edition; the same
+model wrote the third checking program of the verification kit.
+
+The Lean development was produced in the same way, by two of these
+models. ChatGPT~6 Astra wrote its first parts---the definitions, the
+first general lemmas, among them those on certificates, the check of the
+two tables on the stored graph and the stored table of $Z_3$-free
+words---and, in the last phase,
+most of the proofs of the finite facts about the numbers $g$ and
+$\tail$, the triples, the loops, the capacities and the block walks, the
+lower bound and the final composition. Claude Opus~5.5 wrote the proof
+that the list of $Z_3$-free words is complete, the enumeration of the
+boundary words and of the labels, the formal proofs of the general
+arguments from the scan onwards (\cref{sec:chain} to \cref{sec:paths}),
+and parts of the proofs about $g$, $\tail$ and the triples and of the
+search for block walks. Each stage was
+accepted only after a review of the exact statements, the axioms used,
+the imported modules and the records of the build, carried out in a
+session that had not written the code under review. The earliest stages
+were reviewed in a separate ChatGPT session and all later ones by
+ChatGPT~6 Astra: the stages written by Claude Opus~5.5 were thus reviewed
+by another model, and the later stages written by ChatGPT~6 Astra by
+separate sessions of the same model. ChatGPT~6 Astra also ran the long
+computations of the last phase, the complete build and the check by the
+second kernel. The edition of the Lean sources that accompanies
+this paper, the one that was built in full and checked by the second
+kernel, was produced from that development by a program that selects
+the modules needed, renames modules and identifiers and revises
+comments. The program was written by Claude Opus~5.5; Claude Fable~5.2
+then revised its table of names and its treatment of the comments, and
+ChatGPT~6 Astra reviewed the resulting names and comments. The
+account of the formal proof in the present text and the program that
+compares the data of the Lean sources with those of the kit were prepared
+by Claude Fable~5.2.
+
+The author selected the research goals, coordinated the model-assisted
+workflow, decided which directions to pursue, and controlled external
+communication. The workflow combined examination and revision of proposed
+proofs with repeated execution of verification programs, negative-control
+tests, and comparisons between separately written implementations; in
+the formalization, a stage was accepted only after a build in which the
+kernel of Lean had checked all its proofs. The author takes
+responsibility for the content of the paper. Its correctness does not
+rest on trust in the models: the general arguments are written out in
+full above, and \cref{thm:main} is certified by the formal proof of
+\cref{sec:lean}, whose statement is compared with \cref{sec:result} by
+reading four definitions and two statements.
+
+\subsection{Availability of the proof, the programs and the data}\label{sec:availability}
+The repository \url{\repourl} contains, in three directories, the source
+of this paper, the verification kit of \cref{app:kit} with all data
+described in \cref{app:formats}, and the Lean development of
+\cref{sec:lean} with the instructions for the second kernel
+(\cref{app:lean}). The programs and the Lean sources are distributed
+under the Apache License~2.0, and the text of the paper and the data
+under the Creative Commons Attribution~4.0 licence.\archivenote
+
+\appendix
+\crefalias{section}{appendix}
+\section{Specification of the finite computations}\label{app:procedures}
+This appendix specifies the computations behind the finite facts, in
+enough detail to be reimplemented. Labels are indexed by their rank in
+lexicographic order ($0<1$, a proper prefix before its extensions); the
+label of index $0$ is $0^7$.
+
+\subsection{Tree, labels, label data and triples \texorpdfstring{\textup{(\cref{fact:tree,fact:triples})}}{}}
+\begin{itemize}[leftmargin=2em]
+\item \textsc{IsZ2}$(u)$: $u$ has a border of length $a$ with $1\le a$
+and $2a<|u|$. \textsc{IsZ3}$(u)$: $u$ has a border of length $a$ with
+$3\le a$, $2a<|u|$ and \textsc{IsZ2}$(u[1..a])$ (\cref{lem:recursive};
+words of length at most $2$ are not $Z_2$-instances).
+\item \textsc{Shortest}$(v)$: the shortest suffix of $v$ of length at
+least $7$ satisfying \textsc{IsZ3}, or \textsc{none}.
+\item \textsc{Tree}: depth-first search from $\eps$. For a word $u$
+already found to be in $\cF$ and $x\in\{0,1\}$: if
+\textsc{Shortest}$(ux)$ is \textsc{none}, then $ux\in\cF$ and is
+explored in turn; otherwise $ux$ is a boundary word with label
+\textsc{Shortest}$(ux)$. A depth guard aborts the whole run with an
+error if a $Z_3$-free word of length $65$ is reached; it never truncates
+the search. Output:
+$\cF$, the boundary words with their labels, and $\cZ$ as the sorted set
+of labels.
+\item $g$ and $\Per$ directly from \cref{def:weights}; $\tail(z)$ by
+propagating, from the leaves of the tree upwards, the maximal length of
+a word of $\cF$ below each node, and reading the value at the node
+$\fl z$; $\kap(z)$ by exhaustive search over the sets $D$ of
+\cref{def:weights}.
+\item $\cT$: for each boundary word $B$ and each $k$ with
+$6\le k<|B|$, every label $y$ with $\fl y=B[1..k]$ contributes
+$(y,\lab(B),|B|-|\lab(B)|+1)$.
+\end{itemize}
+
+\subsection{Occurrences, scans and loops \texorpdfstring{\textup{(\cref{fact:loops})}}{}}
+\begin{itemize}[leftmargin=2em]
+\item \textsc{Occurrences}$(V)$: all occurrences of all labels in $V$,
+as triples (end, start, label), sorted by end. One implementation uses
+an Aho--Corasick automaton, the others direct substring lookup; the
+third also computes scans literally from \cref{def:chain}. As a
+consistency check, each boundary word $B$ is required to contain exactly
+one label occurrence, namely $\lab(B)$ as a suffix (\cref{lem:leaf}).
+\item \textsc{Scan}$(V,p)$: repeatedly take the occurrence with the
+least end among those with start at least the current restart position
+$p$, record the link and its advance, and set $p$ to its start plus one,
+until no such occurrence remains (\cref{lem:occ-link}(c)).
+\item \textsc{Loops}: for each label $z$ and each $d\in\Dist(z)$, form
+$Y=z[1..d]\,z$ and run \textsc{Scan}$(Y,2)$ with predecessor label $z$,
+recording the triples (predecessor, label, advance) and stopping at the
+link that starts at $d+1$. It is checked that every recorded triple is
+in $\cT$, that the last link has label $z$ and ends at $|Y|$, and that
+the advances sum to $d$ (\cref{lem:loop-basic}). The first two programs
+first test by the criterion of \cref{lem:spaced} that $Y$ is $Z_4$-free
+and would discard the pair otherwise; the third computes the types of
+all factors of $Y$ and fails if one of them exceeds $3$. By
+\cref{lem:loop-basic}(a) no pair is discarded, and indeed all $11\,366$
+pairs yield a loop. Finally
+$d\in\Ret(z)$ if and only if no recorded triple except the last leads to
+$z$.
+\end{itemize}
+
+\subsection{Block walks \texorpdfstring{\textup{(\cref{fact:catalogue})}}{}}
+A queued triple is represented by (target label, advance, flag); its
+source is the preceding target or the current label. For every label
+$x$ a depth-first search starts at $\Arr(x;();0)$. It maintains the
+internal advance $\Lambda$ of the current partial walk and, for each
+label, the numbers of arrivals, of final roles and of open roles, and
+the sum of the distances of the open roles.
+\begin{itemize}[leftmargin=2em]
+\item On arrival at a label $u$ with flag $f$: abandon the partial walk
+unless $f=0$ and $u$ has not been visited, or $f=1$ and $u$ has been
+visited fewer than $\kap(u)$ times ((W1), (W2)).
+\item Generate the roles exactly as in \cref{def:automaton}: no role at
+all if a flagged triple of the queue leads to $u$; the final role if no
+triple of the queue leads to $u$; the open roles for all $d\in\Ret(u)$
+that pass (R2)--(R4). Skip a role whose updated counters violate (W3),
+(W4) or (W5); the programs test (W5) only when $\kap(u)>2$, since it is
+automatic otherwise.
+\item If the departure queue is empty, record the key (entry label,
+$u$, set of visited labels) with the current $\Lambda$. Otherwise remove
+its first element, add its advance to $\Lambda$, and continue with an
+arrival at its target with its flag.
+\item On return restore all counters. Partial walks ending in the same
+state are not identified. For each key keep the largest recorded
+$\Lambda$.
+\end{itemize}
+The resulting table is compared with the supplied catalogue: the two must
+have the same $55\,814$ keys and the same value for every key.
+
+\subsection{Arcs, tables and the cut \texorpdfstring{\textup{(\cref{fact:certs})}}{}}
+\begin{itemize}[leftmargin=2em]
+\item Vertices are numbered $\vin t=t$ and $\vout t=3\,502+t$ for the
+label of index $t$, $\START=-1$, $\END=-2$. The arcs are listed in the
+order: block arcs sorted by (entry index, exit index, sorted list of
+label indices); triple arcs sorted by (source index, target index,
+advance); start arcs by label index; end arcs by label index. The arc
+$j_0$ is the first of the list.
+\item \textsc{Evaluate}$(D,Q)$: read the table; check that
+$\pi^{\rm in}$, $\pi^{\rm out}$ and $\eta$ are given exactly once for
+each of the $3\,502$ labels, that $\mu$ and $\nu$ are single integers,
+that $\eta\ge0$ and that $Q$ is a positive integer; compute $r_j$ for
+every arc by \cref{def:potential}, and $\Phi_Q(D)$.
+\item \textsc{Cut}: form the set $\cA$ of affordable arcs for
+$V=18\,615$; compute by graph search the set $U'$ of vertices among the
+$7\,004$ vertices $\vin t,\vout t$ that are not reachable from $\START$
+along arcs of $\cA$; check that the omission price of $j_0$ under $D_0$
+exceeds $B_0$, that $\vin{0^7}\in U$, that no arc of $\cA$ goes from
+outside the supplied set $U$ into $U$, and that $U=U'$. The numbers of
+entering arcs within one budget are reported.
+\end{itemize}
+
+\subsection{The witness \texorpdfstring{\textup{(\cref{fact:witness})}}{}}
+Read the first line of the file and check its length, alphabet and hash.
+For each of the $18\,614$ suffixes compute the types of all its prefixes
+by \cref{lem:shortborder}, maintaining the longest border and the longest
+short border of the current prefix. Accept if the largest type found is
+$3$ and the number of factors examined is $\binom{18\,615}{2}$. The
+second check computes \textsc{Occurrences}$(w)$ and tests the distance
+criterion of \cref{lem:spaced}.
+
+\section{Data formats and exact values}\label{app:formats}
+\begin{description}[leftmargin=2em,style=nextline]
+\item[\texttt{w18614.txt}] First line: the word $w$ over $\{0,1\}$;
+further lines begin with \texttt{\#}. The SHA-256 hash of the $18\,614$
+letters, without line terminator, is
+\begin{quote}\footnotesize\ttfamily
+b8bb0e845c8669b9fb7e9bceb87fcd35ce3ed5c5d63f4a6fedd6086889f27404.
+\end{quote}
+\item[\texttt{blocks\_catalog.tsv.gz}] One line per key: entry index,
+exit index, $\Lmax$, an auxiliary column, and the sorted label indices
+separated by commas; $55\,814$ data lines. The proof uses the key and
+$\Lmax$ only. The auxiliary column is the length (number of arrivals) of
+the block walks that attain $\Lmax$ for the key; it is not the number of
+labels of the key. The third program checks this description of it: for
+every key, all walks attaining $\Lmax$ have the recorded length.
+\item[\texttt{block\_cert\_18616.tsv.gz} ($D_0$) and \texttt{face\_ipm\_q1e8.tsv.gz} ($D_*$)]
+Lines \texttt{IN $t$ $\pi^{\rm in}_t$}, \texttt{OUT $t$ $\pi^{\rm out}_t$},
+\texttt{PACK $t$ $\eta_t$} for every label index $t$, and
+\texttt{MU 0 $\mu$}, \texttt{NU 0 $\nu$}; comment lines begin with
+\texttt{\#}. For $D_0$: $\mu=38$, $\nu=0$. For $D_*$:
+$\mu=3\,800\,000\,000$, $\nu=0$, to be used with $Q=10^8$.
+\item[\texttt{frame-cut.json}] The sorted list of the $2\,608$ vertex
+numbers of $U$, as a JSON array.
+\end{description}
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+quantity & value\\
+\midrule
+$|\cF|$ (including $\eps$); greatest length & $77\,381$; $28$\\
+boundary words; labels $|\cZ|$ & $77\,382$; $3\,502$\\
+labels with $\kap=2,4,8$; $\max g$ & $3\,492$, $8$, $2$; $22$\\
+transition triples $|\cT|$ & $77\,016$\\
+pairs $(z,d)$ with $d\in\Dist(z)$; with $d\in\Ret(z)$ & $11\,366$; $11\,338$\\
+block walks $|\cW|$; keys $|\cK|$; longest walk & $57\,052$; $55\,814$; $20$ arrivals\\
+arcs of $G$ & $139\,834$\\
+$\Phi_1(D_0)=\mu+\nu+\sum\eta+\sum_j\rn{j}$ & $18\,616=38+0+18\,006+572$\\
+$\Phi_{10^8}(D_*)$ & $1\,861\,600\,000\,083$\\
+budgets $B_0$, $B_*$ for $V=18\,615$ & $1$; $100\,000\,083$\\
+omission price of $j_0$ under $D_0$ & $25$\\
+affordable arcs $|\cA|$; $|U|$ & $50\,565$; $2\,608$\\
+arcs entering $U$ & $14\,586$\\
+\quad within the budget of $D_0$; of $D_*$; of both & $1\,024$; $78$; $0$\\
+least excess under $D_*$ among the $1\,024$ & $100\,126\,431$\\
+margin & $126\,348$\\
+length of $w$; factors examined & $18\,614$; $173\,249\,805$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Reproducing the verification}\label{app:kit}
+The repository named in \cref{sec:availability} has the directories
+\texttt{paper}, \texttt{kit} (the verification kit, described here) and
+\texttt{lean} (the Lean development, see \cref{app:lean}).
+
+The finite facts are reproduced by the verification kit. Its file
+\texttt{MANIFEST.json} records the SHA-256 hash of every file of the kit.
+The kit requires Python~3.10 or later (standard library only) and a
+C++17 compiler.
+From its directory, run
+\begin{verbatim}
+python3 -O verify.py --output verification-run
+\end{verbatim}
+No network access, version-control checkout or optimisation solver is
+needed. The driver checks the manifest and then runs, in order:
+\begin{enumerate}[leftmargin=2em]
+\item the first implementation: tree, labels, triples, loops, block
+walks; comparison of the catalogue with the supplied table; evaluation
+of both tables; the cut; eight negative controls;
+\item the second implementation (\texttt{paper\_check.py}): the same
+objects recomputed; comparison with the first on all $139\,834$ arcs, on
+the reduced costs under $D_0$ and on $U$; comparison of the catalogue
+with the supplied table; the witness by the distance criterion; seven
+negative controls;
+\item the C++ program: self-test, then all $173\,249\,805$ factors of
+$w$;
+\item a short program that recomputes
+\cref{ex:unary,ex:alternating} by direct border tests, including the
+roles and queues of all their links;
+\item the third implementation (\texttt{fable\_check.py}): the tree, the
+labels with their data, the triples and the loops recomputed; every loop
+word checked to be $Z_4$-free; the block walks enumerated from all
+$3\,502$ entry labels and the whole table compared with the supplied
+catalogue; four corruptions of the catalogue, rejected in six checks;
+the two examples,
+including the complete table of queues of \cref{sec:queues}; the scan,
+the blocks and the path of the witness; both tables and the cut; the
+tests on real words described in \cref{sec:finite-facts}; and the
+numbers quoted in this paper;
+\item a program (\texttt{lean\_data\_check.py}) that reads the finite
+data stored in the Lean sources, in the directory \texttt{lean} beside
+the kit, and compares them with the arcs computed in stage~1, with the
+two tables, with the set $U$ and with the word (\cref{sec:lean}). It
+reads the Lean files as text and does not run Lean. The option
+\texttt{-{}-without-lean} omits this stage for a copy of the kit that is
+not accompanied by the Lean sources, and the verdict then says so.
+\end{enumerate}
+Success is reported only if every stage completes; a missing file, a
+failed check or a time-out gives a non-zero exit status. No mathematical
+check is expressed as an assertion that the option \texttt{-O} would
+disable. The first implementation consists of programs written at
+earlier stages of the project and also performs some checks unrelated to
+the present proof (on an earlier, shorter word and on stored paths);
+these are not hypotheses of any statement of this paper. The
+documentation of the first two implementations refers to statements by
+their numbers in earlier editions; \cref{tab:concordance} relates the
+numbering of the statements in Version~2.3 to the present one, which is
+also that of Version~2.4. (In Version~2.4 the displayed formulas
+\eqref{eq:RS}, \eqref{eq:length} and \eqref{eq:open} had the numbers
+$(1)$, $(2)$ and $(3)$.)
+
+The file \texttt{NUMBERS\_MAP.md} of the kit lists the numerical
+statements of this paper that are established by computation, each with
+the place where it is stated, the stage that recomputes it and the field
+of the output in which it appears. Besides the finite facts it covers
+the descriptive figures that are not used in the proof: those of
+\cref{rem:witness}, the list of the eight labels of capacity $4$ after
+\cref{fact:triples}, the sentence after \cref{fact:catalogue} and the
+examples in \cref{rem:ret}. Stage~5 fails if one of the values it is
+responsible for differs from the value printed here. The file
+\texttt{SOURCE\_MAP.md} gives the role and the hash of every input.
+
+A complete run with Python~3.13.18 and g++~13.3.0 on x86-64 Linux took
+about one minute and used less than $250$~MiB of memory.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+content & Version~2.3 & this edition\\
+\midrule
+tree and labels & Finite fact~2.9 & \cref{fact:tree}\\
+capacities, $\max g$; triples & Finite facts~2.12, 2.20 & \cref{fact:triples}\\
+loops & Finite fact~3.4 & \cref{fact:loops}, \cref{lem:loop-basic}(a)\\
+catalogue & Finite fact~3.17 & \cref{fact:catalogue}\\
+certificates and cut & Finite fact~4.7 & \cref{fact:certs}\\
+witness & Finite fact~5.3 & \cref{fact:witness}\\
+\midrule
+block embedding & Theorem~3.14 & \cref{thm:embedding}\\
+word to path & Proposition~4.2 & \cref{prop:word-path}\\
+loss identity; cut & Lemmas~4.5, 4.6 & \cref{lem:loss,lem:two-cut}\\
+upper bound & Theorem~4.8 & \cref{thm:upper}\\
+\bottomrule
+\end{tabular}
+\caption{Statements of Version~2.3, to which earlier documents of the
+project refer, and their counterparts here.}
+\label{tab:concordance}
+\end{table}
+
+\section{Building and checking the Lean proof}\label{app:lean}
+The directory \texttt{lean} of the repository is a Lake project (Lake is
+the build tool of Lean) for the toolchain
+\texttt{leanprover/lean4:v4.19.0};
+its file \texttt{lake-manifest.json} pins Mathlib at the revision
+{\small\texttt{c44e0c8ee63ca166450922a373c7409c5d26b00b}}. With the
+toolchain manager \texttt{elan} installed, the commands
+\begin{verbatim}
+lake exe cache get
+lake build
+lake env lean AxiomsCheck.lean
+\end{verbatim}
+fetch the compiled Mathlib, build the $4\,597$ modules of the development
+from source and print the axioms on which the two final theorems depend.
+The statements are in the files \lean{Zimin/Words.lean} and
+\lean{Zimin/Main.lean}; everything else is proof. \Cref{sec:lean} gives the time and
+the memory of the recorded build.
+
+The file \texttt{INDEPENDENT\_CHECK.md} of the same directory gives the
+commands for the second kernel (\cref{sec:kernel}): building
+\texttt{lean4export} and \texttt{nanoda} at fixed revisions, exporting
+the four theorems and running the check. The export took $49$~seconds and
+the check $7.24$~hours; their memory use peaked at $2.01$~GiB and
+$2.62$~GiB. The export that was checked for this paper has
+$510\,620\,222$ bytes and the SHA-256 hash
+\begin{quote}\footnotesize\ttfamily
+\kernelexport.
+\end{quote}
+The export is not in the repository, and whether a repeated export is
+identical to it byte for byte has not been tested.
+
+The $4\,601$ input files of the build (the Lean sources and the three
+configuration files of Lake) are identified by the hash
+\begin{quote}\footnotesize\ttfamily
+\leantree,
+\end{quote}
+which the following command prints in the directory \texttt{lean}
+(the directory \texttt{.lake}, made by Lake, is left out):
+\begin{verbatim}
+find . -path ./.lake -prune -o -type f \( -name '*.lean' \
+  -o -name lakefile.toml -o -name lake-manifest.json \
+  -o -name lean-toolchain \) -print \
+  | LC_ALL=C sort | xargs sha256sum | sha256sum
+\end{verbatim}
+The build and the check by the second kernel were made on exactly these
+files.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

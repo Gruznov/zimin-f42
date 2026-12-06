@@ -1,0 +1,155 @@
+{
+  "kit_version": "v2.5",
+  "files": [
+    {
+      "path": "MAPPING.json",
+      "sha256": "c85a9f1e2cdef704e747b93fe40d928de8bf579bbefb7639b0f9da96173893b5",
+      "bytes": 12728
+    },
+    {
+      "path": "NUMBERS_MAP.md",
+      "sha256": "bd1ac4e2233a7b25de317fa191077169c5ac7af9f7bf2dd37ce7e7b4a9f79a9b",
+      "bytes": 17552
+    },
+    {
+      "path": "README.md",
+      "sha256": "5a204eef524d38be1d8676076dcf8dd797ba267cd105568e6571c7bb8d9f8ea5",
+      "bytes": 3925
+    },
+    {
+      "path": "SOURCE_MAP.md",
+      "sha256": "94663d1137ce3c1e82725535e3fe471c7fffdb4a59b5ba9aaaee908867587554",
+      "bytes": 7458
+    },
+    {
+      "path": "data/chain-04/data/block_cert_18616.tsv.gz",
+      "sha256": "8a2eea493c1ccadc406da1715be97cba29de036b02b17d6d3e298d5bddc48670",
+      "bytes": 29191
+    },
+    {
+      "path": "data/chain-04/data/zpoint_r0.json.gz",
+      "sha256": "ee21d8b5e4ab98f71d6af4bfd8916914db7d3e93842787f16e7ccc7b2f1d539e",
+      "bytes": 7295
+    },
+    {
+      "path": "data/chain-04/data/zpoint_satchain1_r2.json.gz",
+      "sha256": "f923d89693a7a93001dc0e4084191d5776a9bc00ad11626d96720f21e889d17c",
+      "bytes": 7592
+    },
+    {
+      "path": "data/chain-04/data/zpoint_satchain1_r3.json.gz",
+      "sha256": "238e9ca62495d31edbb2c91e0ca7d0e2fe165e6481d6f2b2c21f7d97f2728844",
+      "bytes": 7614
+    },
+    {
+      "path": "data/chain-04/inputs/blocks_catalog.tsv.gz",
+      "sha256": "83ac42cb2f87dd79dddd7e82ce95b22b5782b1ca98def97ad5174a089a0b13b3",
+      "bytes": 438144
+    },
+    {
+      "path": "data/chain-04/witnesses/w18591.txt",
+      "sha256": "f55463adc762152734a9ba0ea680d2755f2de3136269e2486e7571c9ba307687",
+      "bytes": 18989
+    },
+    {
+      "path": "data/chain-05/data/path_lns18_loss2.json",
+      "sha256": "b36b8ce26afc78fc882a11cb999a32ca9bfad5a454119a359a4b1f34c201a20c",
+      "bytes": 19691
+    },
+    {
+      "path": "data/chain-06/data/path_ban130_loss2.json",
+      "sha256": "d8ba1b53bce3ec71b9d3199f55b96771799e666a8467f1ca52db7979e2e64b38",
+      "bytes": 19807
+    },
+    {
+      "path": "data/chain-06/data/path_ban130_loss3.json",
+      "sha256": "129530b3451acc594ee411054efc79760fbaa6fc6b24fee120451bccc2a938ad",
+      "bytes": 19761
+    },
+    {
+      "path": "data/chain-06/data/path_ban3371_loss3.json",
+      "sha256": "0f5aef674c93e29da012263c2513cfeddaca9e8acdd818684f00a40c5033a44e",
+      "bytes": 19795
+    },
+    {
+      "path": "data/chain-06/data/path_ils1_loss2.json",
+      "sha256": "a11c613c0321f9d59aae18331971213982eafc5d0a5754799cf8b217aad21988",
+      "bytes": 19623
+    },
+    {
+      "path": "data/chain-07/certs/face_ipm_q1e8.tsv.gz",
+      "sha256": "a44c72594635f4ae2b57b627fc64364dbccd559c2f3924f307938c274edee1c2",
+      "bytes": 38050
+    },
+    {
+      "path": "data/chain-07/inputs/block_cert_18616.tsv.gz",
+      "sha256": "8a2eea493c1ccadc406da1715be97cba29de036b02b17d6d3e298d5bddc48670",
+      "bytes": 29191
+    },
+    {
+      "path": "data/chain-07/proofs/F0/cuts.json.gz",
+      "sha256": "bd0c0127793a6b1c75363420f54f1ec375bc6b2193b840e57e4f7140596c37c0",
+      "bytes": 6157
+    },
+    {
+      "path": "data/chain-07/proofs/F1_frame/cuts.json.gz",
+      "sha256": "abfb5cdb2c3b923f2f2e2f17ed391026ccb1fdab3706c63854e8ffdf51f74db1",
+      "bytes": 6092
+    },
+    {
+      "path": "data/chain-07/witnesses/w18614.txt",
+      "sha256": "36c07fa08b5a19b7dfc32d929e2e92d0d3a598fc18fe679519a764a6b7bcae4c",
+      "bytes": 19098
+    },
+    {
+      "path": "data/frame-cut.json",
+      "sha256": "9fa713866a35cb822649b25b6b3bbd5c6033131c17a2e290f5a0e5eb1b64d391",
+      "bytes": 12538
+    },
+    {
+      "path": "example_check.py",
+      "sha256": "656a836552839db326f0733e699b8ae0172fa1ce8d7e0e97acd9fa931c991c5e",
+      "bytes": 7116
+    },
+    {
+      "path": "fable_check.py",
+      "sha256": "467278a9c4233a0e84f6ce002931dfa2804e7523c92d27f8ac4b3fbf824c4e0c",
+      "bytes": 52118
+    },
+    {
+      "path": "first/independent_block_audit.py",
+      "sha256": "506c5cf52ff529b3800d78d7c5219fdfc5c329234be7b89e3fb02379a4e6c6b0",
+      "bytes": 11169
+    },
+    {
+      "path": "first/independent_check.py",
+      "sha256": "8dac1426526e5f11a37f66847b2243f83e42e4be1aeae4fad1de9a5786cb0790",
+      "bytes": 11531
+    },
+    {
+      "path": "first/independent_cut.py",
+      "sha256": "5fe97df300dda7e429597f8af86efc8af2a71092743629fb319cb6c79b0e06d3",
+      "bytes": 10995
+    },
+    {
+      "path": "lean_data_check.py",
+      "sha256": "7c2194ebadb4e522a0a1ebaaf929af7a3f5fad60fc40bb1dcd3ee023851a492c",
+      "bytes": 11387
+    },
+    {
+      "path": "paper_check.py",
+      "sha256": "e93f843d49eed57c9178a900d9a17adea46981b92463da89177acf4d44f481cc",
+      "bytes": 23820
+    },
+    {
+      "path": "verify.py",
+      "sha256": "53c011b2188ceee329751f94f26894f657549399fd9efcd763ebda879761c897",
+      "bytes": 15184
+    },
+    {
+      "path": "witness/independent_zimin.cpp",
+      "sha256": "b02ebd6dc843b089a84d2b24901772e5cecf0007fd773ebb7e8cf06d80ecbfcd",
+      "bytes": 4243
+    }
+  ]
+}

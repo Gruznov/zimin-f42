@@ -1,0 +1,10 @@
+# build output of Lean
+lean/.lake/
+# output of the verification kit
+kit/verification-run/
+# LaTeX
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
