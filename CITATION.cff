@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite the paper."
+message: "Please cite the preprint (arXiv:2612.15624) for the mathematical result."
 title: "Binary words avoiding the fourth Zimin pattern: the exact threshold f(4,2) = 18615 (paper, verification kit and Lean 4 proof)"
 type: software
 authors:
@@ -18,11 +18,14 @@ keywords:
   - computer-assisted proof
   - Lean 4
 preferred-citation:
-  type: unpublished
+  type: generic
+  status: preprint
   title: "Binary words avoiding the fourth Zimin pattern: the exact threshold f(4,2) = 18615"
   authors:
     - family-names: Gruznov
       given-names: Mikhail
   year: 2026
-  notes: "Version 2.5"
-  url: "https://github.com/Gruznov/zimin-f42"
+  month: 12
+  notes: "arXiv:2612.15624 [math.CO]"
+  doi: "10.48550/arXiv.2612.15624"
+  url: "https://arxiv.org/abs/2612.15624"

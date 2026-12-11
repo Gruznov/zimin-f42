@@ -1,9 +1,10 @@
 # f(4, 2) = 18615: binary words avoiding the fourth Zimin pattern
 
-This repository accompanies the paper
+**Preprint** · [arXiv:2612.15624](https://arxiv.org/abs/2612.15624) [math.CO] · [PDF](https://arxiv.org/pdf/2612.15624) · [DOI](https://doi.org/10.48550/arXiv.2612.15624)
 
-> Mikhail Gruznov, *Binary words avoiding the fourth Zimin pattern: the exact threshold f(4, 2) = 18615*
-> ([`paper/main.pdf`](paper/main.pdf)).
+Mikhail Gruznov (2026). *Binary words avoiding the fourth Zimin pattern: the exact threshold $f(4,2)=18615$.*
+
+[Version 1 of the preprint](https://arxiv.org/abs/2612.15624v1) links to [release v2.5](https://github.com/Gruznov/zimin-f42/releases/tag/v2.5) for the [manuscript](paper/main.pdf), verification kit and Lean 4 proof.
 
 The Zimin patterns are `Z₁ = x₁`, `Zₙ₊₁ = Zₙ xₙ₊₁ Zₙ`. A word *contains* `Zₙ` if one of its factors is the image of
 `Zₙ` under a substitution of non-empty words for the variables (different variables may have the same image), and
@@ -64,4 +65,18 @@ the paper and the data under the Creative Commons Attribution 4.0 International 
 
 ## How to cite
 
-See [`CITATION.cff`](CITATION.cff).
+Please cite the preprint for the mathematical result. If you use the verification kit or the Lean proof, also identify the [release](https://github.com/Gruznov/zimin-f42/releases/tag/v2.5) you used. See [`CITATION.cff`](CITATION.cff) for citation metadata.
+
+```bibtex
+@misc{gruznov2026binary,
+  author        = {Gruznov, Mikhail},
+  title         = {Binary words avoiding the fourth {Zimin} pattern: the exact threshold {$f(4,2)=18615$}},
+  howpublished  = {{arXiv}:2612.15624 [math.CO]},
+  year          = {2026},
+  eprint        = {2612.15624},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.CO},
+  doi           = {10.48550/arXiv.2612.15624},
+  url           = {https://arxiv.org/abs/2612.15624}
+}
+```

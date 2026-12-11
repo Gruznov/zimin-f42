@@ -1,5 +1,7 @@
 # Reader brief — Binary words avoiding the fourth Zimin pattern: f(4,2) = 18615
 
+[Preprint on arXiv](https://arxiv.org/abs/2612.15624) · [PDF of arXiv:2612.15624v1](https://arxiv.org/pdf/2612.15624v1) · [Verification kit and Lean proof (v2.5)](https://github.com/Gruznov/zimin-f42/releases/tag/v2.5)
+
 **Version 2.5, 2026-12-04.** Main result: f(4,2)=18615, or equivalently the longest binary words avoiding Z4 have length 18614. Substitutions are non-erasing and distinct variables need not have distinct images. The theorem is proved in the paper and, formally, in Lean 4; statement numbers below are those of the paper, and the comments of the Lean sources cite the same numbers.
 
 ## Reading route
