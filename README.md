@@ -14,6 +14,8 @@ The Zimin patterns are `Z₁ = x₁`, `Zₙ₊₁ = Zₙ xₙ₊₁ Zₙ`. A wor
 
 The previously published bounds were `10483 ≤ f(4, 2) ≤ 236489`.
 
+**Related work.** [Zimin words](https://github.com/Gruznov/zimin-words) brings together further results on Zimin patterns, including Lean 4 proofs of $f(3,3)=151$, $f(3,4)=1099$ and $f(3,5)=10631$.
+
 ## What is here
 
 | Directory | Content | How to check it |
